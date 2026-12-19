@@ -1,0 +1,134 @@
+{
+  "name": "Default team rules",
+  "version": 1,
+  "rules": [
+    {
+      "id": "bat_slab_batter",
+      "label": "Batting slab (batter)",
+      "kind": "slab",
+      "metric": "runs",
+      "mode": "highest",
+      "when": [{ "metric": "did_bowl", "op": "==", "value": 0 }],
+      "slabs": [
+        { "min": 15, "points": 5 },
+        { "min": 30, "points": 10 },
+        { "min": 50, "points": 15 },
+        { "min": 70, "points": 20 },
+        { "min": 100, "points": 30 }
+      ]
+    },
+    {
+      "id": "bat_slab_allrounder",
+      "label": "Batting slab (all-rounder, also bowled)",
+      "kind": "slab",
+      "metric": "runs",
+      "mode": "highest",
+      "when": [{ "metric": "did_bowl", "op": "==", "value": 1 }],
+      "slabs": [
+        { "min": 15, "points": 5 },
+        { "min": 35, "points": 10 },
+        { "min": 60, "points": 15 },
+        { "min": 75, "points": 20 },
+        { "min": 100, "points": 30 }
+      ]
+    },
+    {
+      "id": "bat_strike_rate",
+      "label": "Strike rate 150+ (min 12 balls)",
+      "kind": "threshold",
+      "metric": "strike_rate",
+      "op": ">=",
+      "value": 150,
+      "points": 5,
+      "when": [{ "metric": "balls_faced", "op": ">=", "value": 12 }]
+    },
+    {
+      "id": "bowl_wicket",
+      "label": "Wicket",
+      "kind": "per_unit",
+      "metric": "wickets",
+      "points": 5
+    },
+    {
+      "id": "bowl_wicket_bonus",
+      "label": "3 / 5 wicket bonus",
+      "kind": "slab",
+      "metric": "wickets",
+      "mode": "cumulative",
+      "slabs": [
+        { "min": 3, "points": 5 },
+        { "min": 5, "points": 5 }
+      ]
+    },
+    {
+      "id": "bowl_economy_good",
+      "label": "Economy below 7.00",
+      "kind": "threshold",
+      "metric": "economy",
+      "op": "<",
+      "value": 7,
+      "points": 5,
+      "when": [{ "metric": "did_bowl", "op": "==", "value": 1 }]
+    },
+    {
+      "id": "bowl_economy_bad",
+      "label": "Economy above 8.00",
+      "kind": "threshold",
+      "metric": "economy",
+      "op": ">",
+      "value": 8,
+      "points": -5,
+      "when": [{ "metric": "did_bowl", "op": "==", "value": 1 }]
+    },
+    {
+      "id": "bowl_extras",
+      "label": "Too many wides + no-balls",
+      "kind": "threshold",
+      "metric": "extras_bowled",
+      "op": ">=",
+      "value": { "from": "overs_bowled_ceil", "times": 1, "min": 2 },
+      "points": -5,
+      "when": [{ "metric": "did_bowl", "op": "==", "value": 1 }]
+    },
+    {
+      "id": "field_catch",
+      "label": "Catch",
+      "kind": "per_unit",
+      "metric": "catches",
+      "points": 5
+    },
+    {
+      "id": "field_runout_stumping",
+      "label": "Run out / stumping",
+      "kind": "per_unit",
+      "metric": "runouts_stumpings",
+      "points": 5
+    },
+    {
+      "id": "field_joint_runout",
+      "label": "Joint run out (each fielder)",
+      "kind": "per_unit",
+      "metric": "joint_run_outs",
+      "points": 6
+    },
+    {
+      "id": "manual_dropped_catch",
+      "label": "Dropped catch",
+      "kind": "manual",
+      "points": -10
+    },
+    {
+      "id": "manual_misfield_boundary",
+      "label": "Misfield for 4 / 6",
+      "kind": "manual",
+      "points": -5
+    },
+    {
+      "id": "manual_brilliant_catch",
+      "label": "Brilliant catch",
+      "kind": "manual",
+      "points": 10,
+      "replaces": "field_catch"
+    }
+  ]
+}

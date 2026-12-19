@@ -1,0 +1,156 @@
+# CreasePoints: Product Requirements Document
+
+| | |
+|---|---|
+| Status | Draft v1 |
+| Owner | Vivek Shah |
+| Last updated | 2026-12-19 |
+
+## 1. Summary
+
+CreasePoints is a mobile app for amateur and club cricket teams. It turns each match into individual player points. Scorecard stats (runs, wickets, economy, catches) come automatically from CricHeroes. Things only teammates see on the field (dropped catches, misfields that go for 4 or 6, brilliant catches) are added by team admins. Every player builds a points total across matches and the season, using a points system the team controls.
+
+## 2. Problem
+
+Teams already score matches on CricHeroes but have no easy way to reward or penalise individual effort using their own house rules. Today this is done by hand in spreadsheets or WhatsApp polls. It is slow, error-prone, and doesn't capture fielding effort that never shows on a scorecard.
+
+## 3. Goals
+
+1. Score a match in under 2 minutes after it ends: refresh, review, tag field events, publish.
+2. Points are transparent: every player can see exactly which rule gave or took each point.
+3. Each team controls its own rules and point weights without needing a developer.
+4. Joining a team is one tap from a WhatsApp link.
+
+### Non-goals (v1)
+
+- Live ball-by-ball scoring (CricHeroes already does this).
+- Fantasy leagues or money of any kind.
+- Supporting score sources other than CricHeroes and manual entry.
+
+## 4. Users and roles
+
+| Role | Can do |
+|---|---|
+| Team admin | Create team, invite members, link CricHeroes team, refresh matches, edit stats, add/remove manual events, publish matches, edit rules and weights, promote other admins |
+| Member | View own and team points, match breakdowns, leaderboard; claim own player profile |
+
+A team can have several admins. Any admin can edit rules.
+
+## 5. User stories
+
+1. As an admin, I sign in with my phone number (OTP) and create a team.
+2. As an admin, I share an invite link to WhatsApp; a teammate taps it, verifies their phone and joins.
+3. As a member, I claim my CricHeroes player name so auto points go to me.
+4. As an admin, I tap Refresh on a match; the app fetches the scorecard and calculates auto points.
+5. As an admin, I tag on-field events per player (dropped catch, misfield for 4/6, brilliant catch, custom events).
+6. As an admin, I correct a wrong stat if the scorecard is off.
+7. As an admin, I publish the match, which locks points and the rules version used.
+8. As a member, I open a match and see my points line by line.
+9. As anyone, I see the season leaderboard.
+10. As an admin, I change point values, switch rules off, or add new rules; draft matches rescore automatically, published matches keep their original rules unless an admin chooses to rescore.
+
+## 6. Points system (default rules)
+
+All values are editable per team.
+
+### Batting
+
+Only the highest slab reached counts. If the player also bowled in that match, the all-rounder slab applies.
+
+| Runs (batter) | Points | Runs (all-rounder) | Points |
+|---|---|---|---|
+| 15 | 5 | 15 | 5 |
+| 30 | 10 | 35 | 10 |
+| 50 | 15 | 60 | 15 |
+| 70 | 20 | 75 | 20 |
+| 100 | 30 | 100 | 30 |
+
+- Strike rate 150 or more, with at least 12 balls faced: **+5**
+
+### Bowling
+
+- Per wicket: **+5**
+- 3-wicket bonus: **+5**; 5-wicket bonus: another **+5** (cumulative)
+- Economy below 7.00: **+5**
+- Economy above 8.00: **-5**
+- Economy 7.00 to 8.00: 0. No minimum overs.
+- Wides + no-balls at or above the limit: **-5**. Limit = overs bowled rounded up, minimum 2:
+
+| Overs bowled | Penalty at |
+|---|---|
+| 1 or 2 | 2+ |
+| 3 | 3+ |
+| 4 | 4+ |
+| n | n+ |
+
+### Fielding (auto, from scorecard)
+
+- Per catch: **+5**
+- Per run out / stumping: **+5**
+- Joint run out: **+6** to each fielder involved (to confirm)
+
+### Fielding (manual, tagged by admin)
+
+- Dropped catch: **-10**
+- Misfield that goes for 4 or 6: **-5**
+- Brilliant catch: **+10**, replacing the normal +5 for that catch
+
+## 7. Functional requirements
+
+### 7.1 Auth and teams
+- Phone OTP login (Firebase Auth or MSG91).
+- A user can belong to several teams.
+- Invites: single-use or multi-use tokens with expiry, optionally locked to a phone number or pre-mapped to a player. Shared via `https://wa.me/?text=<message + link>`.
+- Deep link opens the app, or the store page if not installed.
+
+### 7.2 Player mapping
+- Players can exist before they sign up (created from scorecard names).
+- Members claim a player; admins can also map or merge duplicates.
+
+### 7.3 Match ingest
+- Admin links the CricHeroes team or pastes a match URL.
+- Refresh fetches the scorecard via the adapter, normalises per-player stats, stores the raw payload.
+- Manual entry fallback for every stat.
+- Refresh only rewrites auto points; manual events are kept.
+
+### 7.4 Scoring
+- Points are stored as a ledger: one row per player per rule with units and points.
+- Scoring is deterministic and re-runnable.
+- Publish freezes the ruleset version on the match.
+
+### 7.5 Rules editor
+- List of rules with toggle, label and points.
+- Add rule from 4 types: threshold, per unit, slab, manual.
+- Server validates every rule against an allow-list of metrics and operators.
+- Every save creates a new ruleset version.
+
+### 7.6 Views
+- Match screen: players with total, tap for line-by-line breakdown.
+- Leaderboard: season and all-time.
+- Player profile: match history, totals by category.
+
+### 7.7 Audit
+- Every rules change, refresh, stat edit, manual event and publish is logged with actor and time.
+
+## 8. Risks and open questions
+
+| Risk / question | Notes |
+|---|---|
+| No public CricHeroes API | Adapter reads public scorecards; may break when pages change and may conflict with CricHeroes terms. Mitigate with adapter interface, manual fallback, and approaching CricHeroes for partner access. |
+| Joint run out split | Default is +6 to each fielder; confirm. |
+| Player name mismatches | Scorecard names vary; need claim + admin merge. |
+| Disputes | Audit log and per-rule breakdown; later maybe a comment thread per match. |
+
+## 9. Success metrics
+
+- Median time from refresh to publish under 2 minutes.
+- 80% of a team's players joined within the first week.
+- Under 5% of matches needing manual stat edits.
+
+## 10. Milestones
+
+1. **M1 Core**: scoring engine, schema, rules config (done).
+2. **M2 Backend**: FastAPI, auth, teams, invites, matches, manual events, publish, leaderboard.
+3. **M3 Adapter**: CricHeroes scorecard adapter + manual entry.
+4. **M4 App**: Expo app with admin and member flows.
+5. **M5 Rules editor** and beta with one real team.
