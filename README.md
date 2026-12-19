@@ -37,6 +37,12 @@ cp backend/.env.example backend/.env      # set JWT_SECRET
 docker compose up --build
 ```
 
+Live end-to-end check (62 checks over real HTTP; server must run with `OTP_PROVIDER=dev`):
+
+```bash
+python backend/scripts/e2e_live.py http://localhost:8000
+```
+
 In dev, `POST /auth/otp/start` returns the code as `dev_code`. Set `OTP_PROVIDER=msg91` and `OTP_DEV_ECHO=false` for real SMS.
 
 ## Docs

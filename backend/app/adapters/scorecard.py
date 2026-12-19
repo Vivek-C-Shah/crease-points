@@ -214,7 +214,8 @@ def extract(p: ScorecardPayload, our_team: str) -> Extracted:
             if d.kind in ("caught", "caught_and_bowled", "stumped"):
                 f = resolve_name(d.fielders[0], players)
                 if not f:
-                    warnings.append(f"Fielder '{d.fielders[0]}' in \"{r.dismissal}\" not matched to a player")
+                    warnings.append(f"Catch/stumping by '{d.fielders[0]}' ({r.dismissal}): "
+                                    f"{unmatched_reason(d.fielders[0], players)}. Add it by hand.")
                     continue
                 f.stats["stumpings" if d.kind == "stumped" else "catches"] += 1
             elif d.kind == "run_out":
@@ -224,7 +225,7 @@ def extract(p: ScorecardPayload, our_team: str) -> Extracted:
                 matched = [resolve_name(n, players) for n in d.fielders]
                 for n, f in zip(d.fielders, matched):
                     if not f:
-                        warnings.append(f"Run-out fielder '{n}' not matched to a player")
+                        warnings.append(f"Run out by '{n}': {unmatched_reason(n, players)}. Add it by hand.")
                         continue
                     f.stats["joint_run_outs" if len(d.fielders) > 1 else "run_outs"] += 1
     return Extracted(our_team, opponent, list(players.values()), warnings)
@@ -232,12 +233,22 @@ def extract(p: ScorecardPayload, our_team: str) -> Extracted:
 
 def resolve_name(short: str, players: dict[str, ExtractedPlayer]) -> ExtractedPlayer | None:
     """Scorecards often abbreviate fielders ('Sharma', 'V Shah'). Unique match only."""
+    c = name_candidates(short, players)
+    return c[0] if len(c) == 1 else None
+
+
+def unmatched_reason(short: str, players: dict[str, ExtractedPlayer]) -> str:
+    c = name_candidates(short, players)
+    return f"could be {' or '.join(p.name for p in c)}" if len(c) > 1 else "not in our squad on this scorecard"
+
+
+def name_candidates(short: str, players: dict[str, ExtractedPlayer]) -> list[ExtractedPlayer]:
     key = norm(short)
     if key in players:
-        return players[key]
+        return [players[key]]
     toks = key.split()
     if not toks:
-        return None
+        return []
     cands = []
     for k, p in players.items():
         kt = k.split()
@@ -245,5 +256,4 @@ def resolve_name(short: str, players: dict[str, ExtractedPlayer]) -> ExtractedPl
             cands.append(p)
         elif k.startswith(key) or key.startswith(k):
             cands.append(p)
-    uniq = {id(c): c for c in cands}
-    return next(iter(uniq.values())) if len(uniq) == 1 else None
+    return list({id(c): c for c in cands}.values())
