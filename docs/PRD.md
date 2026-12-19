@@ -74,6 +74,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 - Economy below 7.00: **+5**
 - Economy above 8.00: **-5**
 - Economy 7.00 to 8.00: 0. No minimum overs.
+- Per maiden over: **+5**
 - Wides + no-balls at or above the limit: **-5**. Limit = overs bowled rounded up, minimum 2:
 
 | Overs bowled | Penalty at |

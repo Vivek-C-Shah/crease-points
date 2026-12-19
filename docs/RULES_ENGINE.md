@@ -36,9 +36,9 @@ means `max(2, overs_bowled_ceil × 1)`. Used by the wides + no-balls rule.
 
 ## Examples
 
-Add a maiden bonus:
+Add a bonus per six:
 ```json
-{ "id": "maiden", "label": "Maiden over", "kind": "per_unit", "metric": "maidens", "points": 3 }
+{ "id": "six_bonus", "label": "Six bonus", "kind": "per_unit", "metric": "sixes", "points": 2 }
 ```
 
 Duck penalty for batters who faced a ball:

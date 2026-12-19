@@ -94,11 +94,11 @@ def test_admin_can_reweight_and_add_rules():
     for r in rules["rules"]:
         if r["id"] == "bowl_wicket":
             r["points"] = 8
-    rules["rules"].append({"id": "maiden", "label": "Maiden over", "kind": "per_unit",
-                           "metric": "maidens", "points": 3})
+    rules["rules"].append({"id": "six_bonus", "label": "Six bonus", "kind": "per_unit",
+                           "metric": "sixes", "points": 2})
     validate_ruleset(rules)
-    _, rows = pts({"wickets": 1, "maidens": 2, "balls_bowled": 24, "runs_conceded": 30}, rules=rules)
-    assert rows["bowl_wicket"] == 8 and rows["maiden"] == 6
+    _, rows = pts({"wickets": 1, "sixes": 3, "balls_bowled": 24, "runs_conceded": 30}, rules=rules)
+    assert rows["bowl_wicket"] == 8 and rows["six_bonus"] == 6
 
 
 def test_disabled_rule_skipped():
@@ -118,3 +118,10 @@ def test_disabled_rule_skipped():
 def test_rejects_unsafe_custom_rules(bad):
     with pytest.raises(RuleError):
         validate_ruleset({"rules": [bad]})
+
+
+def test_maiden_over_bonus():
+    _, rows = pts({"balls_bowled": 24, "runs_conceded": 30, "maidens": 2})
+    assert rows["bowl_maiden"] == 10
+    _, rows = pts({"balls_bowled": 24, "runs_conceded": 30})
+    assert "bowl_maiden" not in rows
