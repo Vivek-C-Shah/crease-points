@@ -52,6 +52,12 @@ All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `A
 | POST | `/matches/{id}/publish` | admin | Locks the match and freezes its rules version |
 | POST | `/matches/{id}/reopen` | admin | Back to draft (rescored with current rules) |
 | POST | `/matches/{id}/rescore?use_active_rules=` | admin | Re-apply rules to a published match |
+| GET | `/matches/{id}/field-sheet` | member | Grid for the match page: squad (players in the match first) x manual rules, with current counts |
+| PUT | `/matches/{id}/field-sheet` | admin | `{counts: {player_id: {rule_id: n}}}` saves the whole grid at once. Counts are absolute (0 clears). Drafts only |
+
+### Field sheet
+
+After Refresh, the match page shows the field sheet: one row per player, one +/- stepper per manual rule (dropped catch, misfield for 4/6, brilliant catch, plus any custom manual rules). Saving sends only the changed cells; the match rescores right away.
 
 ## Rules
 
@@ -63,6 +69,32 @@ All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `A
 | POST | `/teams/{id}/rules/reset` | admin | Back to defaults as a new version |
 
 Rule format: [RULES_ENGINE.md](RULES_ENGINE.md).
+
+## Dashboard
+
+`GET /teams/{id}/dashboard`
+
+| Param | Meaning |
+|---|---|
+| `month` | `YYYY-MM`; overrides from/to |
+| `from_date`, `to_date` | Inclusive date range (match date = `played_at`, else created date) |
+| `season` | Season label |
+| `include_drafts` | Default false: published matches only |
+
+Response:
+
+| Field | Contents |
+|---|---|
+| `months` | Months that have matches, newest first (for the month picker) |
+| `summary` | matches, players, total / bonus / penalty points, average team points per match |
+| `top3` | Ranked players (ties share a rank, so this can hold more than 3) |
+| `leaderboard` | Every player: points, matches, average, bonus, penalties, points by category, best match |
+| `by_category` | Team points split into batting / bowling / fielding / other |
+| `by_rule` | Points and counts per rule (e.g. total wides penalties, dropped catches) |
+| `highlights` | Most runs, wickets, catches, maidens, sixes, brilliant catches, dropped catches, misfields, penalty points, best single match |
+| `matches` | Per-match trend: date, opponent, team points, MVP |
+
+Categories come from each rule's optional `category` field, else inferred from its metric. Manual rules default to fielding.
 
 ## Leaderboard
 

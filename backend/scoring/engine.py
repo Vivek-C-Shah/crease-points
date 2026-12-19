@@ -22,6 +22,22 @@ OPS = {
     "<=": operator.le, "==": operator.eq, "!=": operator.ne,
 }
 KINDS = {"threshold", "per_unit", "slab", "manual"}
+CATEGORIES = {"batting", "bowling", "fielding", "other"}
+_BAT = {"runs", "balls_faced", "fours", "sixes", "strike_rate", "did_bat"}
+_BOWL = {"balls_bowled", "runs_conceded", "wickets", "maidens", "wides", "no_balls", "economy",
+         "did_bowl", "overs_bowled", "overs_bowled_ceil", "extras_bowled"}
+_FIELD = {"catches", "stumpings", "run_outs", "joint_run_outs", "runouts_stumpings"}
+
+
+def category_of(rule: dict) -> str:
+    """Dashboard bucket. Explicit "category" wins; else inferred from metric.
+    Manual rules default to fielding (dropped catch, misfield, brilliant catch)."""
+    if rule.get("category"):
+        return rule["category"]
+    if rule["kind"] == "manual":
+        return "fielding"
+    m = rule.get("metric")
+    return "batting" if m in _BAT else "bowling" if m in _BOWL else "fielding" if m in _FIELD else "other"
 
 # Raw stats the scorecard adapter must provide for each player in a match.
 RAW_FIELDS = [
@@ -78,6 +94,8 @@ def validate_ruleset(ruleset: dict) -> None:
             raise RuleError(f"missing or duplicate rule id: {rid!r}")
         ids.add(rid)
         kind = r.get("kind")
+        if r.get("category") is not None and r["category"] not in CATEGORIES:
+            raise RuleError(f"{rid}: category must be one of {sorted(CATEGORIES)}")
         if kind not in KINDS:
             raise RuleError(f"{rid}: unknown kind {kind!r}")
         if not isinstance(r.get("points", 0), (int, float)):
@@ -115,6 +133,7 @@ class LedgerRow:
     units: float
     points: float
     source: str  # "auto" | "manual"
+    category: str = "other"
 
 
 @dataclass
@@ -141,7 +160,7 @@ def score_player(player_id: str, raw: dict, manual: list[dict], ruleset: dict) -
         if not r or r["kind"] != "manual":
             continue
         n = ev.get("count", 1)
-        out.rows.append(LedgerRow(player_id, r["id"], r["label"], n, n * r["points"], "manual"))
+        out.rows.append(LedgerRow(player_id, r["id"], r["label"], n, n * r["points"], "manual", category_of(r)))
         if r.get("replaces"):
             replaced[r["replaces"]] = replaced.get(r["replaces"], 0) + n
 
@@ -153,17 +172,17 @@ def score_player(player_id: str, raw: dict, manual: list[dict], ruleset: dict) -
         v = stats[r["metric"]]
         if r["kind"] == "threshold":
             if OPS[r["op"]](v, _resolve_value(r["value"], stats)):
-                out.rows.append(LedgerRow(player_id, r["id"], r["label"], 1, r["points"], "auto"))
+                out.rows.append(LedgerRow(player_id, r["id"], r["label"], 1, r["points"], "auto", category_of(r)))
         elif r["kind"] == "per_unit":
             units = max(0, v - replaced.get(r["id"], 0))
             if units:
-                out.rows.append(LedgerRow(player_id, r["id"], r["label"], units, units * r["points"], "auto"))
+                out.rows.append(LedgerRow(player_id, r["id"], r["label"], units, units * r["points"], "auto", category_of(r)))
         elif r["kind"] == "slab":
             hit = [s for s in sorted(r["slabs"], key=lambda s: s["min"]) if v >= s["min"]]
             if not hit:
                 continue
             pts = hit[-1]["points"] if r.get("mode", "highest") == "highest" else sum(s["points"] for s in hit)
-            out.rows.append(LedgerRow(player_id, r["id"], r["label"], 1, pts, "auto"))
+            out.rows.append(LedgerRow(player_id, r["id"], r["label"], 1, pts, "auto", category_of(r)))
     return out
 
 

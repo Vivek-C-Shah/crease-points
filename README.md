@@ -6,6 +6,8 @@ Player points for cricket teams. Every run, wicket, catch and misfield counts to
 - Manual on-field events tagged by admins: dropped catches, misfields for 4/6, brilliant catches, or any custom event
 - Team-editable rules and point weights, versioned
 - Phone OTP login and WhatsApp invite links
+- Field sheet on each match for misfields, dropped and brilliant catches
+- Monthly / date-range dashboard: top 3, points split, highlights, match trend
 - Match breakdowns, player history and season leaderboard
 
 ## Repo layout
@@ -24,7 +26,7 @@ docs/               PRD, architecture, API, rules engine, CricHeroes notes
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-python -m pytest -q                       # 48 tests
+python -m pytest -q                       # 53 tests
 uvicorn app.main:app --reload             # SQLite by default; docs at http://localhost:8000/docs
 ```
 

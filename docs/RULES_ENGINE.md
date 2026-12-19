@@ -18,6 +18,7 @@ Admins edit rules as JSON through the app's rules editor. The engine validates t
 | `when` | all except manual | Extra conditions, all must be true |
 | `replaces` | manual | A per_unit rule id; each manual event removes one unit of it |
 | `enabled` | all | Default `true` |
+| `category` | all | Optional dashboard bucket: `batting`, `bowling`, `fielding`, `other`. Inferred from `metric` when missing; manual rules default to `fielding` |
 
 ## Metrics
 

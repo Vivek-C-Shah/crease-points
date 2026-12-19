@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import models  # noqa: F401  (register tables)
 from .config import settings
 from .db import Base, engine
-from .routers import auth, matches, teams
+from .routers import auth, dashboard, matches, teams
 
 logging.basicConfig(level=logging.INFO)
 
@@ -21,6 +21,7 @@ def create_app(create_tables: bool = True) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(teams.router)
     app.include_router(matches.router)
+    app.include_router(dashboard.router)
 
     @app.get("/health")
     def health():

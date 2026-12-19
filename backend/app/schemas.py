@@ -186,6 +186,7 @@ class LedgerRowOut(ORM):
     units: float
     points: float
     source: str
+    category: str
 
 
 class PlayerPoints(BaseModel):
@@ -208,3 +209,8 @@ class LeaderRow(BaseModel):
     display_name: str
     points: float
     matches: int
+
+
+class FieldSheetIn(BaseModel):
+    """{player_id: {rule_id: count}}. Sets absolute counts; 0 removes."""
+    counts: dict[uuid.UUID, dict[str, int]]

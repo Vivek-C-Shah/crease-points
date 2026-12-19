@@ -9,7 +9,7 @@ from scoring.engine import RAW_FIELDS
 
 from ..db import get_db
 from ..models import ManualEvent, Match, Player, PlayerMatchStats, PointsLedger, Ruleset, User
-from ..schemas import (EventCreate, EventOut, IngestIn, LedgerRowOut, MatchCreate, MatchDetail,
+from ..schemas import (EventCreate, EventOut, FieldSheetIn, IngestIn, LedgerRowOut, MatchCreate, MatchDetail,
                        MatchOut, MatchUpdate, PlayerPoints, StatsOverride)
 from ..security import current_user, require_admin, require_member
 from ..services import core
@@ -209,3 +209,60 @@ def rescore(match_id: uuid.UUID, use_active_rules: bool = False, user: User = De
     core.audit(db, m.team_id, user, "match.rescored", {"match": m.id, "use_active": use_active_rules})
     db.commit()
     return m
+
+
+# ---------- field sheet: quick manual entry after the scorecard is in ----------
+
+def _sheet(db: Session, m: Match) -> dict:
+    rs = db.get(Ruleset, m.ruleset_id) if m.status == "published" and m.ruleset_id \
+        else core.active_ruleset(db, m.team_id)
+    rules = [{"id": r["id"], "label": r["label"], "points": r["points"]}
+             for r in rs.rules["rules"] if r["kind"] == "manual" and r.get("enabled", True)]
+    played = {s.player_id for s in db.scalars(select(PlayerMatchStats).where(PlayerMatchStats.match_id == m.id))}
+    counts: dict = defaultdict(lambda: defaultdict(int))
+    for e in db.scalars(select(ManualEvent).where(ManualEvent.match_id == m.id)):
+        counts[e.player_id][e.rule_id] += e.count
+    squad = list(db.scalars(select(Player).where(Player.team_id == m.team_id)))
+    squad.sort(key=lambda p: (p.id not in played, p.display_name.lower()))
+    return {"match_id": m.id, "status": m.status, "rules": rules,
+            "players": [{"player_id": p.id, "display_name": p.display_name, "played": p.id in played,
+                         "counts": {r["id"]: counts[p.id].get(r["id"], 0) for r in rules}} for p in squad]}
+
+
+@router.get("/matches/{match_id}/field-sheet")
+def get_field_sheet(match_id: uuid.UUID, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Grid for the match page: squad (players in the match first) x manual rules, with current counts."""
+    m = _match(db, match_id)
+    require_member(db, m.team_id, user)
+    return _sheet(db, m)
+
+
+@router.put("/matches/{match_id}/field-sheet")
+def put_field_sheet(match_id: uuid.UUID, body: FieldSheetIn, user: User = Depends(current_user),
+                    db: Session = Depends(get_db)):
+    """Save the whole grid at once. Counts are absolute: 2 means 2, 0 clears."""
+    m = _match(db, match_id)
+    require_admin(db, m.team_id, user)
+    _draft(m)
+    allowed = core.manual_rule_ids(core.active_ruleset(db, m.team_id).rules)
+    team_players = {p.id for p in db.scalars(select(Player).where(Player.team_id == m.team_id))}
+    for pid, rules in body.counts.items():
+        if pid not in team_players:
+            raise HTTPException(404, f"Player {pid} not in this team")
+        for rid, n in rules.items():
+            if rid not in allowed:
+                raise HTTPException(422, f"'{rid}' is not an enabled manual rule")
+            if not 0 <= n <= 20:
+                raise HTTPException(422, "Counts must be between 0 and 20")
+    for pid, rules in body.counts.items():
+        for rid, n in rules.items():
+            for e in db.scalars(select(ManualEvent).where(ManualEvent.match_id == m.id,
+                                                          ManualEvent.player_id == pid, ManualEvent.rule_id == rid)):
+                db.delete(e)
+            if n:
+                db.add(ManualEvent(match_id=m.id, player_id=pid, rule_id=rid, count=n, created_by=user.id))
+    db.flush()
+    core.rescore(db, m)
+    core.audit(db, m.team_id, user, "field_sheet.saved", {"match": m.id, "counts": {str(k): v for k, v in body.counts.items()}})
+    db.commit()
+    return _sheet(db, m)

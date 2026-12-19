@@ -62,9 +62,9 @@ CREATE TABLE players (
 	FOREIGN KEY(user_id) REFERENCES users (id)
 );
 
-CREATE INDEX ix_players_team_ref ON players (team_id, cricheroes_player_id);
-
 CREATE INDEX ix_players_team_id ON players (team_id);
+
+CREATE INDEX ix_players_team_ref ON players (team_id, cricheroes_player_id);
 
 CREATE TABLE rulesets (
 	id UUID NOT NULL, 
@@ -125,9 +125,9 @@ CREATE TABLE matches (
 	FOREIGN KEY(published_by) REFERENCES users (id)
 );
 
-CREATE INDEX ix_matches_team_id ON matches (team_id);
-
 CREATE INDEX ix_matches_season ON matches (season);
+
+CREATE INDEX ix_matches_team_id ON matches (team_id);
 
 CREATE TABLE manual_events (
 	id UUID NOT NULL, 
@@ -168,6 +168,7 @@ CREATE TABLE points_ledger (
 	units FLOAT NOT NULL, 
 	points FLOAT NOT NULL, 
 	source VARCHAR(10) NOT NULL, 
+	category VARCHAR(12) NOT NULL, 
 	PRIMARY KEY (id), 
 	FOREIGN KEY(match_id) REFERENCES matches (id) ON DELETE CASCADE, 
 	FOREIGN KEY(player_id) REFERENCES players (id) ON DELETE CASCADE, 

@@ -47,6 +47,8 @@ A team can have several admins. Any admin can edit rules.
 7. As an admin, I publish the match, which locks points and the rules version used.
 8. As a member, I open a match and see my points line by line.
 9. As anyone, I see the season leaderboard.
+9a. As anyone, I open the dashboard for a month or date range and see the top 3, everyone's points split, and highlights.
+9b. As an admin, right after the scorecard is in, I fill the field sheet with dropped catches, misfields and brilliant catches for each player.
 10. As an admin, I change point values, switch rules off, or add new rules; draft matches rescore automatically, published matches keep their original rules unless an admin chooses to rescore.
 
 ## 6. Points system (default rules)
@@ -125,12 +127,24 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 - Server validates every rule against an allow-list of metrics and operators.
 - Every save creates a new ruleset version.
 
-### 7.6 Views
-- Match screen: players with total, tap for line-by-line breakdown.
+### 7.6 Match page and field sheet
+- After the scorecard is in, the match page shows a field sheet: each player with +/- steppers for dropped catches, misfields for 4/6, brilliant catches and any custom manual rule.
+- Players who played are listed first; anyone in the squad can be tagged.
+- Saving rescores immediately. Allowed until the match is published (reopen to change later).
+
+### 7.7 Dashboard
+- Filters: month picker (months with matches), custom date range, season, optionally include drafts.
+- Top 3 by points (ties share a rank).
+- Full leaderboard with points split by batting / bowling / fielding / other, bonus vs penalties, average per match and best match.
+- Team totals by category and by rule.
+- Highlights: most runs, wickets, catches, maidens, sixes, brilliant catches, dropped catches, misfields, penalty points, best single match.
+- Match trend: points per match with MVP.
+
+### 7.8 Other views
 - Leaderboard: season and all-time.
 - Player profile: match history, totals by category.
 
-### 7.7 Audit
+### 7.9 Audit
 - Every rules change, refresh, stat edit, manual event and publish is logged with actor and time.
 
 ## 8. Risks and open questions

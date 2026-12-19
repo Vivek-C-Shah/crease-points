@@ -147,6 +147,7 @@ class PointsLedger(Base):
     units: Mapped[float] = mapped_column(Float)
     points: Mapped[float] = mapped_column(Float)
     source: Mapped[str] = mapped_column(String(10))  # auto | manual
+    category: Mapped[str] = mapped_column(String(12), default="other")  # batting|bowling|fielding|other
 
 
 class AuditLog(Base):

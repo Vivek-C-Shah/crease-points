@@ -95,7 +95,7 @@ def rescore(db: Session, match: Match, use_active: bool = False) -> None:
         for row in res.rows:
             db.add(PointsLedger(match_id=match.id, player_id=uuid.UUID(pid), ruleset_id=rs.id,
                                 rule_id=row.rule_id, label=row.label, units=row.units,
-                                points=row.points, source=row.source))
+                                points=row.points, source=row.source, category=row.category))
     db.flush()
 
 
