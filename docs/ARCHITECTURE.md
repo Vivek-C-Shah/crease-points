@@ -4,68 +4,72 @@
 
 ```
 Expo app (admin + member)
-        │  HTTPS / JSON
-        ▼
+  │   └─ WebView + scorecard-extractor.js ──► CricHeroes page (on the phone)
+  │  HTTPS / JSON
+  ▼
 FastAPI backend ── PostgreSQL
-        │
-        ├── Celery/Redis worker ── CricHeroes adapter
-        └── scoring engine (pure Python)
+  ├── adapters/scorecard.py   payload → per-player stats, fielding credits
+  ├── services/core.py        rules versions, ingest, rescoring, player merge, audit
+  └── scoring/engine.py       pure rules engine
 ```
 
 | Part | Choice |
 |---|---|
-| Mobile | Expo (React Native, TypeScript), EAS builds |
-| API | FastAPI |
-| DB | PostgreSQL (`db/schema.sql`) |
-| Jobs | Celery + Redis for scorecard fetches |
-| Auth | Phone OTP (Firebase Auth or MSG91), backend issues JWT |
-| Hosting | Any container host (Docker) |
+| Mobile | Expo (React Native, TypeScript), `react-native-webview` for Refresh |
+| API | FastAPI, SQLAlchemy 2 |
+| DB | PostgreSQL in prod, SQLite for tests. DDL in `db/schema.sql` (generated) |
+| Auth | Phone OTP (dev provider or MSG91) → JWT (HS256) |
+| Deploy | Docker / docker-compose |
 
-## Match flow
+Scoring is fast and deterministic, so it runs inline on each change. A job queue is only needed if a server-side scorecard feed is added later.
 
-1. Admin taps **Refresh** → `POST /matches/{id}/refresh` queues a fetch job.
-2. Worker calls the adapter, stores `raw_scorecard`, upserts `player_match_stats`.
-3. Worker rescores: loads stats + manual events + active ruleset, runs `score_match`, replaces the match's rows in `points_ledger`.
-4. Admin adds manual events → rescore (sync; it is fast).
-5. Admin publishes → `status = published`, `ruleset_id` frozen.
+## Backend layout
 
-## Scorecard adapter
-
-```python
-class ScorecardAdapter(Protocol):
-    def list_matches(self, team_ref: str) -> list[MatchSummary]: ...
-    def fetch(self, match_ref: str) -> NormalizedScorecard: ...
+```
+backend/
+  app/
+    main.py            app factory, routers, CORS
+    config.py          env settings
+    db.py              engine, session
+    models.py          tables
+    schemas.py         request / response models
+    security.py        phone normalise, JWT, team role checks
+    routers/           auth.py, teams.py, matches.py
+    services/          otp.py, core.py
+    adapters/          scorecard.py
+  scoring/             engine.py, rules_default.json
+  scripts/dump_schema.py
+  tests/
 ```
 
-`NormalizedScorecard` holds, per player, the fields in `engine.RAW_FIELDS`:
-runs, balls_faced, fours, sixes, balls_bowled, runs_conceded, wickets, maidens, wides, no_balls, catches, stumpings, run_outs, joint_run_outs.
+## Data model
 
-Implementations:
-- `CricHeroesAdapter`: reads the public match scorecard. Parses dismissals (`c X b Y`, `run out (A/B)`, `st X`) into fielding credits. Must be defensive and versioned.
-- `ManualAdapter`: admin enters the stats.
+| Table | Purpose |
+|---|---|
+| users | Phone-verified accounts |
+| otp_codes | Hashed codes, expiry, attempts |
+| teams | Team and its CricHeroes name / id |
+| players | Squad members. Exist before sign-up; `user_id` set when joined/claimed. `role` admin/member. `aliases` for other scorecard spellings |
+| invites | Tokens for WhatsApp links; optional phone lock and pre-mapped player |
+| rulesets | Versioned rules JSON, one active per team |
+| matches | Draft / published, frozen `ruleset_id`, raw payload, ingest warnings |
+| player_match_stats | `stats` from scorecard + `overrides` from admins |
+| manual_events | Admin-tagged field events |
+| points_ledger | Engine output, one row per player per rule; rebuilt on rescore |
+| audit_log | Every change with actor and time |
 
-## API sketch
+## Key behaviours
 
-| Method | Path | Who |
-|---|---|---|
-| POST | `/auth/otp/start`, `/auth/otp/verify` | anyone |
-| POST | `/teams` | user |
-| POST | `/teams/{id}/invites` | admin |
-| POST | `/invites/{token}/accept` | user |
-| GET/PATCH | `/teams/{id}/players` | member / admin |
-| POST | `/players/{id}/claim` | member |
-| GET | `/teams/{id}/matches` | member |
-| POST | `/teams/{id}/matches` (from URL) | admin |
-| POST | `/matches/{id}/refresh` | admin |
-| PATCH | `/matches/{id}/stats/{player_id}` | admin |
-| POST/DELETE | `/matches/{id}/events` | admin |
-| POST | `/matches/{id}/publish`, `/matches/{id}/rescore` | admin |
-| GET | `/matches/{id}/points` | member |
-| GET/PUT | `/teams/{id}/rules` | member / admin |
-| GET | `/teams/{id}/leaderboard?season=` | member |
+- **Refresh** (`/ingest`) rewrites scorecard stats only. Overrides and manual events stay.
+- **Rescore** runs after any ingest, override, event change or rules change (drafts).
+- **Publish** freezes the rules version. Published matches change only through explicit rescore or reopen.
+- **Claim / merge** move stats, events and ledger rows to one player and keep the old name as an alias.
+- **Admin safety**: a team always keeps at least one admin.
 
-## Security notes
+## Security
 
-- Rules are data, never code. The engine accepts only allow-listed metrics, operators and rule kinds.
-- Admin-only endpoints check `players.role = 'admin'` for that team.
-- Invite tokens are random (128-bit), expiring, with use counts.
+- Rules are data. The engine allow-lists metrics, operators and rule kinds.
+- OTPs are HMAC-hashed, expire, cap attempts and cap sends per hour.
+- Invite tokens are 128-bit random with expiry, use limits, revoke and optional phone lock.
+- The app refuses to start with a real OTP provider and the default JWT secret.
+- Team data is only visible to members; outsiders get 404.

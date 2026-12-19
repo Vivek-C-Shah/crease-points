@@ -2,49 +2,55 @@
 
 Player points for cricket teams. Every run, wicket, catch and misfield counts toward each player's own score.
 
-- Auto points from CricHeroes scorecards
-- Manual on-field events tagged by admins (dropped catches, misfields for 4/6, brilliant catches)
-- Team-editable rules and point weights
-- Phone login and WhatsApp invite links
-- Match breakdowns and season leaderboard
+- Auto points from CricHeroes scorecards (extracted on the admin's phone)
+- Manual on-field events tagged by admins: dropped catches, misfields for 4/6, brilliant catches, or any custom event
+- Team-editable rules and point weights, versioned
+- Phone OTP login and WhatsApp invite links
+- Match breakdowns, player history and season leaderboard
 
 ## Repo layout
 
 ```
-backend/scoring/   scoring engine + default rules
-backend/tests/     engine tests
-db/schema.sql      PostgreSQL schema
-docs/PRD.md        product requirements
-docs/ARCHITECTURE.md
-docs/RULES_ENGINE.md
+backend/app/        FastAPI app (auth, teams, invites, matches, rules, leaderboard)
+backend/scoring/    rules engine + default rules
+backend/tests/      engine, adapter and API tests
+mobile/             CricHeroes scorecard extractor for the app's WebView
+db/schema.sql       PostgreSQL DDL (generated from models)
+docs/               PRD, architecture, API, rules engine, CricHeroes notes
 ```
 
-## Run the tests
+## Run locally
 
 ```bash
 cd backend
-pip install pytest
-python -m pytest -q
+pip install -r requirements-dev.txt
+python -m pytest -q                       # 48 tests
+uvicorn app.main:app --reload             # SQLite by default; docs at http://localhost:8000/docs
 ```
 
-## Quick example
+With Postgres:
 
-```python
-import json
-from scoring.engine import score_player
-
-rules = json.load(open("scoring/rules_default.json"))
-res = score_player(
-    "virat",
-    {"runs": 52, "balls_faced": 30, "catches": 1},
-    [{"rule_id": "manual_dropped_catch", "count": 1}],
-    rules,
-)
-for row in res.rows:
-    print(row.label, row.points)
-print("Total:", res.total)
+```bash
+cp backend/.env.example backend/.env      # set JWT_SECRET
+docker compose up --build
 ```
+
+In dev, `POST /auth/otp/start` returns the code as `dev_code`. Set `OTP_PROVIDER=msg91` and `OTP_DEV_ECHO=false` for real SMS.
+
+## Docs
+
+- [PRD](docs/PRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [API reference](docs/API.md)
+- [Rules engine](docs/RULES_ENGINE.md)
+- [CricHeroes data](docs/CRICHEROES.md)
 
 ## Status
 
-M1 (engine, schema, rules) done. Next: FastAPI backend, CricHeroes adapter, Expo app. See `docs/PRD.md`.
+| Milestone | State |
+|---|---|
+| M1 Scoring engine, rules, schema | Done |
+| M2 Backend API | Done |
+| M3 Scorecard adapter + phone extractor | Done (extractor needs calibration on real pages) |
+| M4 Expo app | Next |
+| M5 Beta with a real team | Later |

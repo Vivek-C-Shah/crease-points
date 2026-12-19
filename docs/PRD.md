@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft v1 |
+| Status | v1.1 (backend built) |
 | Owner | Vivek Shah |
 | Last updated | 2026-12-19 |
 
@@ -109,7 +109,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 
 ### 7.3 Match ingest
 - Admin links the CricHeroes team or pastes a match URL.
-- Refresh fetches the scorecard via the adapter, normalises per-player stats, stores the raw payload.
+- Refresh loads the scorecard in a WebView on the admin's phone, extracts it, and sends it to the backend, which normalises per-player stats and stores the raw payload.
 - Manual entry fallback for every stat.
 - Refresh only rewrites auto points; manual events are kept.
 
@@ -136,7 +136,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 
 | Risk / question | Notes |
 |---|---|
-| No public CricHeroes API | Adapter reads public scorecards; may break when pages change and may conflict with CricHeroes terms. Mitigate with adapter interface, manual fallback, and approaching CricHeroes for partner access. |
+| No public CricHeroes API; site blocks bots (Cloudflare) | Scorecard is extracted on the admin's phone in a WebView and posted to the backend. Manual entry fallback. Check CricHeroes terms; ask for partner access. See docs/CRICHEROES.md |
 | Joint run out split | Default is +6 to each fielder; confirm. |
 | Player name mismatches | Scorecard names vary; need claim + admin merge. |
 | Disputes | Audit log and per-rule breakdown; later maybe a comment thread per match. |
@@ -150,7 +150,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 ## 10. Milestones
 
 1. **M1 Core**: scoring engine, schema, rules config (done).
-2. **M2 Backend**: FastAPI, auth, teams, invites, matches, manual events, publish, leaderboard.
-3. **M3 Adapter**: CricHeroes scorecard adapter + manual entry.
+2. **M2 Backend**: FastAPI, auth, teams, invites, matches, manual events, publish, leaderboard (done).
+3. **M3 Adapter**: scorecard payload parser, dismissal fielding credits, phone-side extractor (done; calibrate on real pages).
 4. **M4 App**: Expo app with admin and member flows.
 5. **M5 Rules editor** and beta with one real team.
