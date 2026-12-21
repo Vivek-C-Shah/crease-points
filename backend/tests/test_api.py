@@ -79,6 +79,8 @@ def test_full_match_flow(client):
     client.post(f"/matches/{m['id']}/ingest", json={"payload": PAYLOAD}, headers=admin)
     pts = {p["display_name"]: p for p in client.get(f"/matches/{m['id']}", headers=admin).json()["players"]}
     assert pts["Rohit Sharma"]["total"] == 10  # 31 runs slab 10, +10 brilliant, -10 dropped
+    assert pts["Rohit Sharma"]["overrides"] == {"runs": 31}
+    assert pts["Vivek Shah"]["overrides"] == {}
 
     # Publish -> leaderboard; edits blocked
     assert client.post(f"/matches/{m['id']}/publish", headers=admin).json()["status"] == "published"

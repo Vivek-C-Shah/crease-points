@@ -195,6 +195,7 @@ class PlayerPoints(BaseModel):
     total: float
     rows: list[LedgerRowOut]
     stats: dict
+    overrides: dict = Field(default_factory=dict)  # admin corrections already inside stats
 
 
 class MatchDetail(BaseModel):

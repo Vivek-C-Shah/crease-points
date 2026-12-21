@@ -85,14 +85,15 @@ def match_detail(match_id: uuid.UUID, user: User = Depends(current_user), db: Se
     rows = defaultdict(list)
     for r in db.scalars(select(PointsLedger).where(PointsLedger.match_id == m.id).order_by(PointsLedger.id)):
         rows[r.player_id].append(r)
-    stats = {s.player_id: s.effective for s in
-             db.scalars(select(PlayerMatchStats).where(PlayerMatchStats.match_id == m.id))}
+    pms = {s.player_id: s for s in db.scalars(select(PlayerMatchStats).where(PlayerMatchStats.match_id == m.id))}
+    stats = {pid: s.effective for pid, s in pms.items()}
     ids = set(rows) | set(stats)
     players = {p.id: p for p in db.scalars(select(Player).where(Player.id.in_(ids)))} if ids else {}
     out = [PlayerPoints(player_id=pid, display_name=players[pid].display_name,
                         total=sum(r.points for r in rows.get(pid, [])),
                         rows=[LedgerRowOut.model_validate(r) for r in rows.get(pid, [])],
-                        stats=stats.get(pid, {})) for pid in ids if pid in players]
+                        stats=stats.get(pid, {}),
+                        overrides=(pms[pid].overrides or {}) if pid in pms else {}) for pid in ids if pid in players]
     out.sort(key=lambda p: (-p.total, p.display_name.lower()))
     rs = db.get(Ruleset, m.ruleset_id) if m.status == "published" and m.ruleset_id \
         else core.active_ruleset(db, m.team_id)
