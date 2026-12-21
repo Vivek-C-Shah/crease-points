@@ -13,10 +13,11 @@ Player points for cricket teams. Every run, wicket, catch and misfield counts to
 ## Repo layout
 
 ```
+app/                Expo app (admins and members), see app/README.md
 backend/app/        FastAPI app (auth, teams, invites, matches, rules, leaderboard)
 backend/scoring/    rules engine + default rules
 backend/tests/      engine, adapter and API tests
-mobile/             CricHeroes scorecard extractor for the app's WebView
+mobile/             CricHeroes scorecard extractor for the app's WebView, with page fixtures
 db/schema.sql       PostgreSQL DDL (generated from models)
 docs/               PRD, architecture, API, rules engine, CricHeroes notes
 ```
@@ -26,7 +27,7 @@ docs/               PRD, architecture, API, rules engine, CricHeroes notes
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-python -m pytest -q                       # 53 tests
+python -m pytest -q                       # 55 tests
 uvicorn app.main:app --reload             # SQLite by default; docs at http://localhost:8000/docs
 ```
 
@@ -42,6 +43,16 @@ Live end-to-end check (62 checks over real HTTP; server must run with `OTP_PROVI
 ```bash
 python backend/scripts/e2e_live.py http://localhost:8000
 ```
+
+App on your phone (Expo Go):
+
+```bash
+cd app && npm install
+cp .env.example .env.local                # EXPO_PUBLIC_API_URL=http://<laptop LAN IP>:8000
+npm start
+```
+
+Extractor fixture tests: `cd mobile && npm install && npm test`.
 
 In dev, `POST /auth/otp/start` returns the code as `dev_code`. Set `OTP_PROVIDER=msg91` and `OTP_DEV_ECHO=false` for real SMS.
 
@@ -59,6 +70,6 @@ In dev, `POST /auth/otp/start` returns the code as `dev_code`. Set `OTP_PROVIDER
 |---|---|
 | M1 Scoring engine, rules, schema | Done |
 | M2 Backend API | Done |
-| M3 Scorecard adapter + phone extractor | Done (extractor needs calibration on real pages) |
-| M4 Expo app | Next |
+| M3 Scorecard adapter + phone extractor | Done. Calibration on real pages pending: capture them from the app (see app/README.md) |
+| M4 Expo app | Built: all screens, unit + contract tests. Not yet run on a physical phone |
 | M5 Beta with a real team | Later |

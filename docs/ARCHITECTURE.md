@@ -23,6 +23,18 @@ FastAPI backend ── PostgreSQL
 
 Scoring is fast and deterministic, so it runs inline on each change. A job queue is only needed if a server-side scorecard feed is added later.
 
+## App layout
+
+```
+app/
+  src/app/           Expo Router routes: sign-in, teams, invite/[token], team/[teamId]/(tabs) and stacks
+  src/lib/api.ts     typed client; every response is parsed with a Zod schema (src/lib/schemas.ts)
+  src/lib/auth.tsx   JWT in expo-secure-store, Stack.Protected guard, invite opened before sign-in
+  src/lib/refresh.ts builds the script injected into the CricHeroes WebView
+```
+
+Refresh in the app: the match's CricHeroes URL loads in a `react-native-webview` that stays mounted (hidden unless the admin taps Show page). The injected script runs `mobile/scorecard-extractor.js` once a second until it finds the tables (25 s limit), then posts one message. The admin reviews the innings, confirms which side is theirs, and the app calls `/ingest`. Typing the scorecard as JSON is the fallback.
+
 ## Backend layout
 
 ```

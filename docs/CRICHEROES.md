@@ -55,9 +55,21 @@ If extraction fails, the admin can enter the same payload by hand (manual entry 
 
 ## Calibrating the extractor
 
-The extractor matches table headers loosely (`R B 4s 6s`, `O M R W Wd Nb`) and works on a mock page (`node mobile/extractor.check.js`). Before launch:
+The extractor matches table headers loosely (`R B 4s 6s`, `O M R W Wd Nb`). It passes on a mock page but has not seen a real CricHeroes page yet. A headless browser, even from a home connection, gets the Cloudflare block page, so real pages have to come from a real browser.
 
-1. Open 3 to 4 real CricHeroes scorecards in Chrome on desktop.
-2. Paste `mobile/scorecard-extractor.js` into DevTools console and check the JSON.
-3. Adjust `HEADERS`, the row selector or `findTeamFor` until all innings come out right.
-4. Save one real page as a fixture and add it to the check script.
+How to collect them (either works):
+
+- **From the app (preferred, same WebView the app uses).** Run the API with `CAPTURE_DIR=../mobile/fixtures`, open Refresh on a match with a real link and turn on "Save page for calibration". The rendered page and the extractor's output land in `mobile/fixtures/`. See app/README.md.
+- **From desktop Chrome.** Open a scorecard, Save as "Webpage, Complete" into `mobile/fixtures/`, and add `<name>.json` with `{"url": "<the scorecard URL>"}`.
+
+Then:
+
+1. `cd mobile && npm test` runs the extractor on every page in `fixtures/` under jsdom and prints what it found.
+2. If the capture JSON says `hasNextData: true`, the page embeds `__NEXT_DATA__`; parse that instead of the DOM tables.
+3. Adjust `HEADERS`, the row selector, the name/dismissal split or `findTeamFor` until every innings is right.
+4. Check each page's output by hand, then save it as `<name>.expected.json` so it is locked in.
+5. Ingest it into a draft match and check the points by hand.
+
+Pick pages with run outs (single and joint), stumpings, caught and bowled and substitute fielders.
+
+The app retries the extractor once a second for up to 25 seconds while the page renders, and the page stays loaded (hidden) so a Cloudflare check can finish. "Show page" lets the admin see it.

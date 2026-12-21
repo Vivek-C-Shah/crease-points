@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | v1.1 (backend built) |
+| Status | v1.2 (backend and app built) |
 | Owner | Vivek Shah |
-| Last updated | 2026-12-19 |
+| Last updated | 2026-12-21 |
 
 ## 1. Summary
 
@@ -153,6 +153,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 |---|---|
 | No public CricHeroes API; site blocks bots (Cloudflare) | Scorecard is extracted on the admin's phone in a WebView and posted to the backend. Manual entry fallback. Check CricHeroes terms; ask for partner access. See docs/CRICHEROES.md |
 | Joint run out split | Default is +6 to each fielder; confirm. |
+| Drafts visible to members | Members currently see draft matches (marked Draft) in the match list; the dashboard counts published matches only. Confirm. |
 | Player name mismatches | Scorecard names vary; need claim + admin merge. |
 | Disputes | Audit log and per-rule breakdown; later maybe a comment thread per match. |
 
@@ -167,5 +168,5 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 1. **M1 Core**: scoring engine, schema, rules config (done).
 2. **M2 Backend**: FastAPI, auth, teams, invites, matches, manual events, publish, leaderboard (done).
 3. **M3 Adapter**: scorecard payload parser, dismissal fielding credits, phone-side extractor (done; calibrate on real pages).
-4. **M4 App**: Expo app with admin and member flows.
+4. **M4 App**: Expo app with admin and member flows (built; first run on a real phone pending).
 5. **M5 Rules editor** and beta with one real team.

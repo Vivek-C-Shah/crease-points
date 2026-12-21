@@ -43,7 +43,7 @@ All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `A
 |---|---|---|---|
 | POST | `/teams/{id}/matches` | admin | `{opponent?, played_at?, season?, source_url?, cricheroes_match_id?}` |
 | GET | `/teams/{id}/matches?season=` | member | |
-| GET | `/matches/{id}` | member | Players with total, rule-by-rule rows and stats; manual events; available manual rules |
+| GET | `/matches/{id}` | member | Players with total, rule-by-rule rows, stats (scorecard + corrections) and `overrides` (just the admin corrections); manual events; available manual rules |
 | PATCH / DELETE | `/matches/{id}` | admin | Delete only drafts |
 | POST | `/matches/{id}/ingest` | admin | `{payload: ScorecardPayload, our_team?}` = **Refresh**. Returns warnings (unmatched fielders etc.) |
 | PUT | `/matches/{id}/stats/{player_id}` | admin | `{overrides: {runs: 31}}` admin corrections, kept across refreshes. `{}` clears |
@@ -54,6 +54,7 @@ All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `A
 | POST | `/matches/{id}/rescore?use_active_rules=` | admin | Re-apply rules to a published match |
 | GET | `/matches/{id}/field-sheet` | member | Grid for the match page: squad (players in the match first) x manual rules, with current counts |
 | PUT | `/matches/{id}/field-sheet` | admin | `{counts: {player_id: {rule_id: n}}}` saves the whole grid at once. Counts are absolute (0 clears). Drafts only |
+| POST | `/matches/{id}/capture` | admin | Dev only, 404 unless the server has `CAPTURE_DIR`. `{html, url?, title?, extracted?}` saves the rendered scorecard page as `<match>-<time>.html` + `.json` for extractor fixtures |
 
 ### Field sheet
 
