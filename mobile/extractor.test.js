@@ -51,3 +51,18 @@ for (const stem of stems) {
     }
   });
 }
+
+test("explains that an upcoming match has no scorecard", () => {
+  const out = extract(
+    "<html><head><title>A vs B - Upcoming Cricket Match on CricHeroes</title></head><body><h1>A vs B</h1></body></html>",
+    "https://cricheroes.com/scorecard/1/series/a-vs-b/upcoming",
+  );
+  assert.equal(out.ok, false);
+  assert.match(out.error, /not been played yet/);
+});
+
+test("keeps the generic error for other pages without a scorecard", () => {
+  const out = extract("<html><head><title>Something</title></head><body></body></html>",
+    "https://cricheroes.com/scorecard/1/series/a-vs-b/scorecard");
+  assert.equal(out.error, "No scorecard tables found");
+});

@@ -122,7 +122,11 @@
 
   const idMatch = location.pathname.match(/scorecard\/(\d+)/);
   const payload = { source: "cricheroes", match_ref: idMatch ? idMatch[1] : null, url: location.href, innings };
-  const msg = JSON.stringify(innings.length ? { ok: true, payload } : { ok: false, error: "No scorecard tables found", title: document.title });
+  const upcoming = /\/upcoming\/?$/.test(location.pathname) || /\bupcoming\b/i.test(document.title);
+  const error = upcoming
+    ? "This match has not been played yet, so CricHeroes has no scorecard for it"
+    : "No scorecard tables found";
+  const msg = JSON.stringify(innings.length ? { ok: true, payload } : { ok: false, error, title: document.title });
   // The app sets __creaseNoPost while it retries on a page that is still rendering.
   if (window.ReactNativeWebView && !window.__creaseNoPost) window.ReactNativeWebView.postMessage(msg);
   return msg;
