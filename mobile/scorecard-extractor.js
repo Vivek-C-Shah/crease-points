@@ -123,6 +123,7 @@
   const idMatch = location.pathname.match(/scorecard\/(\d+)/);
   const payload = { source: "cricheroes", match_ref: idMatch ? idMatch[1] : null, url: location.href, innings };
   const msg = JSON.stringify(innings.length ? { ok: true, payload } : { ok: false, error: "No scorecard tables found", title: document.title });
-  if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(msg);
+  // The app sets __creaseNoPost while it retries on a page that is still rendering.
+  if (window.ReactNativeWebView && !window.__creaseNoPost) window.ReactNativeWebView.postMessage(msg);
   return msg;
 })();

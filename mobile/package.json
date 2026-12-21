@@ -1,0 +1,11 @@
+{
+  "name": "creasepoints-extractor",
+  "private": true,
+  "description": "CricHeroes scorecard extractor and its fixture tests",
+  "scripts": {
+    "test": "node --test extractor.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

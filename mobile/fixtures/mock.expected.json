@@ -1,0 +1,66 @@
+{
+ "source": "cricheroes",
+ "match_ref": "9001",
+ "url": "https://cricheroes.com/scorecard/9001/x/y",
+ "innings": [
+  {
+   "batting_team": "Spartans XI",
+   "bowling_team": "Rivals",
+   "batting": [
+    {
+     "name": "Vivek Shah",
+     "player_ref": "111",
+     "dismissal": "c X b Y",
+     "runs": 52,
+     "balls": 30,
+     "fours": 6,
+     "sixes": 2
+    }
+   ],
+   "bowling": [
+    {
+     "name": "Z Bowler",
+     "player_ref": null,
+     "overs": "4",
+     "maidens": 0,
+     "runs": 30,
+     "wickets": 1,
+     "wides": 2,
+     "no_balls": 0
+    }
+   ],
+   "did_not_bat": [
+    "Kunal Patel",
+    "Amit"
+   ]
+  },
+  {
+   "batting_team": "Rivals",
+   "bowling_team": "Spartans XI",
+   "batting": [
+    {
+     "name": "A",
+     "player_ref": null,
+     "dismissal": "c Sharma b Vivek Shah",
+     "runs": 5,
+     "balls": 6,
+     "fours": 0,
+     "sixes": 0
+    }
+   ],
+   "bowling": [
+    {
+     "name": "Vivek Shah",
+     "player_ref": "111",
+     "overs": "3.2",
+     "maidens": 0,
+     "runs": 27,
+     "wickets": 1,
+     "wides": 3,
+     "no_balls": 1
+    }
+   ],
+   "did_not_bat": []
+  }
+ ]
+}

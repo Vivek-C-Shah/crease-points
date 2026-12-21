@@ -1,0 +1,53 @@
+// Runs scorecard-extractor.js on every saved page in fixtures/ under jsdom.
+//   npm install && npm test
+//
+// Fixture files, by stem:
+//   <stem>.html           the saved page (from the app's "Save page" capture, or Chrome "Save as")
+//   <stem>.json           optional capture metadata: {"url": "..."} sets location for the page
+//   <stem>.expected.json  optional expected ScorecardPayload; compared exactly when present
+// Without an expected file the test only checks that every innings has batters and bowlers,
+// and prints what came out so it can be reviewed and saved as <stem>.expected.json.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const { JSDOM } = require("jsdom");
+
+const DIR = path.join(__dirname, "fixtures");
+const SOURCE = fs.readFileSync(path.join(__dirname, "scorecard-extractor.js"), "utf8");
+
+function extract(html, url) {
+  const dom = new JSDOM(html, { url, runScripts: "outside-only" });
+  // jsdom has no layout, so innerText is missing; textContent keeps the newlines we split on.
+  Object.defineProperty(dom.window.HTMLElement.prototype, "innerText", {
+    get() { return this.textContent; },
+  });
+  return JSON.parse(dom.window.eval(SOURCE));
+}
+
+function readJson(file) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+}
+
+const stems = fs.readdirSync(DIR).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
+
+for (const stem of stems) {
+  test(`extracts ${stem}`, () => {
+    const meta = readJson(path.join(DIR, `${stem}.json`)) || {};
+    const url = meta.url || "https://cricheroes.com/scorecard/0/fixture/scorecard";
+    const out = extract(fs.readFileSync(path.join(DIR, `${stem}.html`), "utf8"), url);
+    assert.equal(out.ok, true, `extractor failed: ${out.error}`);
+
+    const expected = readJson(path.join(DIR, `${stem}.expected.json`));
+    if (expected) {
+      assert.deepEqual(out.payload, expected);
+      return;
+    }
+    console.log(`\n--- ${stem} (no expected file yet) ---\n${JSON.stringify(out.payload, null, 1)}`);
+    assert.ok(out.payload.innings.length >= 1, "no innings found");
+    for (const inn of out.payload.innings) {
+      assert.ok(inn.batting.length > 0, `${inn.batting_team}: no batters`);
+      assert.ok(inn.bowling.length > 0, `${inn.batting_team}: no bowlers`);
+    }
+  });
+}
