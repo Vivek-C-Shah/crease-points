@@ -1,0 +1,79 @@
+# CreasePoints app
+
+Expo (SDK 58) app for admins and members. TypeScript, Expo Router, TanStack Query, Zod.
+
+## Run it on your phone
+
+1. Start the API on your laptop so the phone can reach it (same Wi-Fi):
+
+   ```bash
+   cd backend
+   uvicorn app.main:app --host 0.0.0.0 --port 8000
+   ```
+
+2. Point the app at your laptop's LAN IP (`ipconfig` on Windows, look for IPv4):
+
+   ```bash
+   cd app
+   cp .env.example .env.local      # set EXPO_PUBLIC_API_URL=http://192.168.x.x:8000
+   npm install
+   npm start                       # scan the QR code with Expo Go
+   ```
+
+   Everything the app uses (secure store, WebView, clipboard, sharing) is in Expo Go.
+   The `creasepoints://` scheme for invite links needs a development build (`npx expo run:android`
+   or an EAS build); in Expo Go open invites from inside the app instead.
+
+3. Sign in with any number. With the dev OTP provider the code is shown on screen.
+
+On Windows, allow Python through the firewall for private networks if the phone can't connect.
+
+## Capturing real CricHeroes pages (extractor calibration)
+
+The extractor (`mobile/scorecard-extractor.js`) has only been tested on a mock page. To collect real ones:
+
+1. Run the API with a capture folder:
+
+   ```bash
+   cd backend
+   CAPTURE_DIR=../mobile/fixtures uvicorn app.main:app --host 0.0.0.0 --port 8000
+   ```
+
+   (PowerShell: `$env:CAPTURE_DIR="../mobile/fixtures"; uvicorn app.main:app --host 0.0.0.0 --port 8000`)
+
+2. In the app: create a match with a real CricHeroes scorecard link, open **Refresh scorecard**,
+   turn on **Save page for calibration**.
+3. Each load saves `<match>-<time>.html` and `.json` into `mobile/fixtures/`, even when extraction fails.
+4. `cd mobile && npm test` runs the extractor on every saved page.
+
+Never set `CAPTURE_DIR` in production.
+
+## Layout
+
+```
+src/app/                    routes (Expo Router)
+  sign-in.tsx               phone OTP
+  index.tsx                 your teams
+  invite/[token].tsx        invite preview and accept (deep link target)
+  team/[teamId]/(tabs)/     dashboard, matches, squad, more
+  team/[teamId]/match/      new, detail, refresh (WebView), manual entry, field sheet, stat corrections
+  team/[teamId]/rules/      rules list and editor
+  team/[teamId]/player/     player profile, claim, merge, roles
+src/lib/                    API client, Zod schemas, auth, query hooks, Refresh script builder
+src/components/             UI kit, charts, theme
+scripts/sync-extractor.js   embeds mobile/scorecard-extractor.js (runs before npm start)
+```
+
+Members get read-only screens; admin actions are hidden unless `my_role` is `admin`.
+The server still enforces every permission.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm test                    # unit tests + the injected Refresh script against the mock page
+# Contract test: every API response through the app's Zod schemas, against a live server
+#   (in backend/) OTP_PROVIDER=dev uvicorn app.main:app --port 8010
+CONTRACT_API_URL=http://localhost:8010 npx jest contract
+```
