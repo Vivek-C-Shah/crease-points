@@ -92,7 +92,10 @@ CONTRACT_API_URL=http://localhost:8010 npx jest contract
 ## Android APK (free, EAS cloud build)
 
 `eas.json` has a `preview` profile that builds an installable APK pointed at the live API
-(`EXPO_PUBLIC_API_URL` is set there, so `.env.local` does not leak into builds).
+(`EXPO_PUBLIC_API_URL` is set there, so `.env.local` does not leak into builds). The
+`expo-build-properties` plugin in `app.json` limits native code to `arm64-v8a`, which every current
+phone uses; that roughly halves the download. Remove `buildArchs` to support 32-bit phones or x86
+emulators.
 
 ```bash
 npx eas-cli login                                    # once

@@ -1,7 +1,8 @@
 # Install CreasePoints on Android
 
 CreasePoints is free. It is not on the Play Store yet, so you install it from a file (an APK).
-It takes about two minutes.
+It takes about two minutes. You need a 64-bit Android phone with Android 7 or newer (any phone from
+the last several years).
 
 ## 1. Download
 
@@ -43,6 +44,10 @@ stay, because they live on the server, not on the phone.
 
 ## Problems
 
-- **"App not installed"**: delete any older CreasePoints that came from a different build, then install again.
+- **"App not installed"** (with no other detail): almost always a download that broke partway, even if
+  the file size looks right. Delete `CreasePoints.apk` from Downloads, download it again (Wi-Fi and
+  Chrome work best) and install. If it still fails, uninstall any older CreasePoints that came from a
+  different build, then try again.
+- **"App not compatible with your phone"**: the phone is 32-bit or older than Android 7. Not supported.
 - **"That team code is not right"**: the admin may have made a new code. Ask for the current one.
 - **iPhone**: not available yet.
