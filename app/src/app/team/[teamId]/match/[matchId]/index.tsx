@@ -88,6 +88,10 @@ export default function MatchScreen() {
           </Row>
         ) : null}
 
+        {players.length ? (
+          <Button kind="secondary" title="WhatsApp summary" onPress={() => router.push(`${base}/summary`)} />
+        ) : null}
+
         {m.ingest_warnings.length ? (
           <Notice>
             <Text style={{ color: C.warn, fontWeight: "700" }}>Check these from the last refresh</Text>

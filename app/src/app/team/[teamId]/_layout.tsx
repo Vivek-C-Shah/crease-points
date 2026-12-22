@@ -11,6 +11,7 @@ export default function TeamStack() {
       <Stack.Screen name="match/[matchId]/refresh" options={{ title: "Refresh scorecard" }} />
       <Stack.Screen name="match/[matchId]/manual" options={{ title: "Enter scorecard" }} />
       <Stack.Screen name="match/[matchId]/field-sheet" options={{ title: "Field sheet" }} />
+      <Stack.Screen name="match/[matchId]/summary" options={{ title: "Match summary" }} />
       <Stack.Screen name="match/[matchId]/edit" options={{ title: "Match details", presentation: "modal" }} />
       <Stack.Screen name="match/[matchId]/stats/[playerId]" options={{ title: "Correct stats", presentation: "modal" }} />
       <Stack.Screen name="player/[playerId]" options={{ title: "Player" }} />

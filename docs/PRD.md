@@ -167,6 +167,8 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 
 1. **M1 Core**: scoring engine, schema, rules config (done).
 2. **M2 Backend**: FastAPI, auth, teams, invites, matches, manual events, publish, leaderboard (done).
-3. **M3 Adapter**: scorecard payload parser, dismissal fielding credits, phone-side extractor (done; calibrate on real pages).
-4. **M4 App**: Expo app with admin and member flows (built; first run on a real phone pending).
+3. **M3 Adapter**: scorecard payload parser, dismissal fielding credits, phone-side extractor (done; calibrated on a real page, more matches welcome).
+4. **M4 App**: Expo app with admin and member flows (built; running on a real phone).
+   - **Ranking tab**: every player ranked for a period, opening on the current month (1st to last day). Filters: this month, last month, earlier months, all time, custom dates. Rank by total, batting, bowling, fielding or points per match.
+   - **WhatsApp match summary**: from a match, a ready-to-paste message with bowlers, catches, drops, batters, player of the match and team notes. Remarks are picked by simple rules (for example economy 10+ is "Full premium service", 3+ catches is "Safe hands"). Copy or share. Players can be renamed to nicknames for it.
 5. **M5 Rules editor** and beta with one real team.

@@ -1,0 +1,702 @@
+{
+ "match": {
+  "id": "39536faf-3fa0-4f43-bcc3-af2749e31d7c",
+  "opponent": "MCC XI",
+  "played_at": "2026-12-13",
+  "season": null,
+  "status": "draft",
+  "source_url": "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard",
+  "cricheroes_match_id": "28608786",
+  "fetched_at": "2026-12-22T08:34:51.018398",
+  "published_at": null,
+  "ingest_warnings": []
+ },
+ "players": [
+  {
+   "player_id": "2a963b95-a894-4879-bab9-d99a9f6ae9db",
+   "display_name": "Hiren Patel",
+   "total": 30.0,
+   "rows": [
+    {
+     "rule_id": "bat_slab_allrounder",
+     "label": "Batting slab (all-rounder, also bowled)",
+     "units": 1.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bat_strike_rate",
+     "label": "Strike rate 150+ (min 12 balls)",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bowl_wicket",
+     "label": "Wicket",
+     "units": 2.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_economy_good",
+     "label": "Economy below 7.00",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "bowling"
+    }
+   ],
+   "stats": {
+    "runs": 38,
+    "balls_faced": 18,
+    "fours": 4,
+    "sixes": 3,
+    "balls_bowled": 24,
+    "runs_conceded": 16,
+    "wickets": 2,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "766b377c-044d-4e92-af27-b6feef296cba",
+   "display_name": "Vivek Shah",
+   "total": 15.0,
+   "rows": [
+    {
+     "rule_id": "manual_dropped_catch",
+     "label": "Dropped catch",
+     "units": 1.0,
+     "points": -10.0,
+     "source": "manual",
+     "category": "fielding"
+    },
+    {
+     "rule_id": "bowl_wicket",
+     "label": "Wicket",
+     "units": 3.0,
+     "points": 15.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_wicket_bonus",
+     "label": "3 / 5 wicket bonus",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_economy_good",
+     "label": "Economy below 7.00",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_extras",
+     "label": "Too many wides + no-balls",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "field_catch",
+     "label": "Catch",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "fielding"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 24,
+    "runs_conceded": 27,
+    "wickets": 3,
+    "maidens": 0,
+    "wides": 7,
+    "no_balls": 0,
+    "catches": 1,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "42e258ee-3dee-46f7-bdd2-3fb50b64bb38",
+   "display_name": "Bharat Sutaria",
+   "total": 10.0,
+   "rows": [
+    {
+     "rule_id": "bowl_wicket",
+     "label": "Wicket",
+     "units": 2.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_economy_good",
+     "label": "Economy below 7.00",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_extras",
+     "label": "Too many wides + no-balls",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "auto",
+     "category": "bowling"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 24,
+    "runs_conceded": 18,
+    "wickets": 2,
+    "maidens": 0,
+    "wides": 5,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "ec01f6bf-fb22-4328-9d03-9d708374752f",
+   "display_name": "Chandresh Pawar",
+   "total": 10.0,
+   "rows": [
+    {
+     "rule_id": "bat_slab_batter",
+     "label": "Batting slab (batter)",
+     "units": 1.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "batting"
+    }
+   ],
+   "stats": {
+    "runs": 30,
+    "balls_faced": 31,
+    "fours": 1,
+    "sixes": 1,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "cd0f040d-f05d-414d-b3ce-80e7d56b586a",
+   "display_name": "Darshan 04",
+   "total": 10.0,
+   "rows": [
+    {
+     "rule_id": "manual_misfield_boundary",
+     "label": "Misfield for 4 / 6",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "manual",
+     "category": "fielding"
+    },
+    {
+     "rule_id": "bat_slab_batter",
+     "label": "Batting slab (batter)",
+     "units": 1.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bat_strike_rate",
+     "label": "Strike rate 150+ (min 12 balls)",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    }
+   ],
+   "stats": {
+    "runs": 36,
+    "balls_faced": 20,
+    "fours": 5,
+    "sixes": 1,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "51b1a4c4-9fc9-4a76-8b32-c71b3cf94a82",
+   "display_name": "Jainam Dalal",
+   "total": 10.0,
+   "rows": [
+    {
+     "rule_id": "bowl_wicket",
+     "label": "Wicket",
+     "units": 2.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_economy_good",
+     "label": "Economy below 7.00",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "bowling"
+    },
+    {
+     "rule_id": "bowl_extras",
+     "label": "Too many wides + no-balls",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "auto",
+     "category": "bowling"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 24,
+    "runs_conceded": 24,
+    "wickets": 2,
+    "maidens": 0,
+    "wides": 6,
+    "no_balls": 1,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "1ffabea0-a1d7-4268-ba13-68e23f6c5e37",
+   "display_name": "Karan Thakor .77",
+   "total": 10.0,
+   "rows": [
+    {
+     "rule_id": "bat_slab_batter",
+     "label": "Batting slab (batter)",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "field_catch",
+     "label": "Catch",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "fielding"
+    }
+   ],
+   "stats": {
+    "runs": 16,
+    "balls_faced": 5,
+    "fours": 1,
+    "sixes": 2,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 1,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "0f5af6f3-3fb6-4324-88f1-7dbfc603478e",
+   "display_name": "Arjun Thakor",
+   "total": 5.0,
+   "rows": [
+    {
+     "rule_id": "field_catch",
+     "label": "Catch",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "fielding"
+    }
+   ],
+   "stats": {
+    "runs": 8,
+    "balls_faced": 9,
+    "fours": 1,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 1,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "aac8d4dd-7fd2-4529-b1be-2a28c4c2ab1d",
+   "display_name": "Chirag Kapadiya",
+   "total": 0.0,
+   "rows": [
+    {
+     "rule_id": "manual_dropped_catch",
+     "label": "Dropped catch",
+     "units": 2.0,
+     "points": -20.0,
+     "source": "manual",
+     "category": "fielding"
+    },
+    {
+     "rule_id": "field_catch",
+     "label": "Catch",
+     "units": 4.0,
+     "points": 20.0,
+     "source": "auto",
+     "category": "fielding"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 4,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "83a3d03e-8191-4df8-ae90-dc6d7e3cd893",
+   "display_name": "Kunal",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "dbced615-0708-4426-acc9-d828eac85155",
+   "display_name": "Nirav Shah",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 2,
+    "balls_faced": 4,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "c44b8e9b-3767-469c-86f9-808fd6113ae9",
+   "display_name": "Nitesh Gupta",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "27e0f0be-68f9-4982-b2ff-960f01c51fdb",
+   "display_name": "Sagar Rathod",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "60459e19-e760-4ef2-a9ad-1d2a76e2c6bc",
+   "display_name": "Smit Chavda",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "69e7be0b-b250-49ab-9355-219ffa0be368",
+   "display_name": "Sonang Desai",
+   "total": 0.0,
+   "rows": [],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "ed97b9e4-8898-4444-9e72-153395b041d9",
+   "display_name": "Soham Mistry",
+   "total": -5.0,
+   "rows": [
+    {
+     "rule_id": "bowl_economy_bad",
+     "label": "Economy above 8.00",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "auto",
+     "category": "bowling"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 24,
+    "runs_conceded": 44,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 3,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "fb5f0de6-7c8d-4914-85ff-b1f6b474b619",
+   "display_name": "Deval Bhatt",
+   "total": -10.0,
+   "rows": [
+    {
+     "rule_id": "manual_dropped_catch",
+     "label": "Dropped catch",
+     "units": 1.0,
+     "points": -10.0,
+     "source": "manual",
+     "category": "fielding"
+    }
+   ],
+   "stats": {
+    "runs": 0,
+    "balls_faced": 0,
+    "fours": 0,
+    "sixes": 0,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": false
+   },
+   "overrides": {}
+  }
+ ],
+ "events": [
+  {
+   "id": "b7157a6f-7265-4fe9-9bfe-bf57d0eedb87",
+   "player_id": "aac8d4dd-7fd2-4529-b1be-2a28c4c2ab1d",
+   "rule_id": "manual_dropped_catch",
+   "count": 2,
+   "note": null,
+   "created_at": "2026-12-22T08:34:51.054901"
+  },
+  {
+   "id": "c1b380a9-4261-4446-9080-a7e967ae23d9",
+   "player_id": "fb5f0de6-7c8d-4914-85ff-b1f6b474b619",
+   "rule_id": "manual_dropped_catch",
+   "count": 1,
+   "note": null,
+   "created_at": "2026-12-22T08:34:51.054909"
+  },
+  {
+   "id": "046410c4-1d7d-4115-9db4-c8294b7ad62e",
+   "player_id": "766b377c-044d-4e92-af27-b6feef296cba",
+   "rule_id": "manual_dropped_catch",
+   "count": 1,
+   "note": null,
+   "created_at": "2026-12-22T08:34:51.054913"
+  },
+  {
+   "id": "f1ad3f67-b18c-47df-9fc4-fc799ebd95a5",
+   "player_id": "cd0f040d-f05d-414d-b3ce-80e7d56b586a",
+   "rule_id": "manual_misfield_boundary",
+   "count": 1,
+   "note": null,
+   "created_at": "2026-12-22T08:34:51.054918"
+  }
+ ],
+ "manual_rules": [
+  {
+   "id": "manual_dropped_catch",
+   "label": "Dropped catch",
+   "points": -10
+  },
+  {
+   "id": "manual_misfield_boundary",
+   "label": "Misfield for 4 / 6",
+   "points": -5
+  },
+  {
+   "id": "manual_brilliant_catch",
+   "label": "Brilliant catch",
+   "points": 10
+  }
+ ]
+}

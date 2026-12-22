@@ -38,3 +38,30 @@ export function isIsoDate(s: string): boolean {
 export function matchTitle(m: { opponent: string | null }): string {
   return m.opponent ? `vs ${m.opponent}` : "Match";
 }
+
+/** "2026-12" for the month containing an ISO date (default today). */
+export function monthOf(iso: string = today()): string {
+  return iso.slice(0, 7);
+}
+
+/** The month before "2026-01" is "2025-12". */
+export function prevMonth(ym: string): string {
+  const [y, m] = ym.split("-").map(Number);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+}
+
+/** First and last day of a month: "2026-02" -> 2026-02-01 .. 2026-02-28. */
+export function monthBounds(ym: string): { from: string; to: string } {
+  const [y, m] = ym.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { from: `${ym}-01`, to: `${ym}-${String(last).padStart(2, "0")}` };
+}
+
+/** "1 Dec 2026 – 31 Dec 2026" style label, shortened when both ends share month or year. */
+export function rangeLabel(from: string, to: string): string {
+  const [fy, fm, fd] = from.split("-").map(Number);
+  const [ty, tm, td] = to.split("-").map(Number);
+  if (fy === ty && fm === tm) return `${fd} – ${td} ${MONTHS[tm - 1]} ${ty}`;
+  if (fy === ty) return `${fd} ${MONTHS[fm - 1]} – ${td} ${MONTHS[tm - 1]} ${ty}`;
+  return `${day(from)} – ${day(to)}`;
+}

@@ -33,6 +33,10 @@ export default function TeamTabs() {
         options={{ title: team?.name ?? "Dashboard", tabBarLabel: "Dashboard", tabBarIcon: ({ color }) => <Icon glyph="★" color={color} /> }}
       />
       <Tabs.Screen
+        name="ranking"
+        options={{ title: "Ranking", tabBarIcon: ({ color }) => <Icon glyph="▲" color={color} /> }}
+      />
+      <Tabs.Screen
         name="matches"
         options={{ title: "Matches", tabBarIcon: ({ color }) => <Icon glyph="●" color={color} /> }}
       />

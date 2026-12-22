@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Alert, View } from "react-native";
 
 import { GAP } from "@/components/theme";
-import { Badge, Button, Card, Chip, Divider, ErrorBox, H1, H2, ListItem, Loading, Muted, Points, Row, Screen } from "@/components/ui";
+import { Badge, Button, Card, Chip, Divider, ErrorBox, Field, H1, H2, ListItem, Loading, Muted, Points, Row, Screen } from "@/components/ui";
 import { api } from "@/lib/api";
 import { day } from "@/lib/format";
 import { useAction } from "@/lib/mutate";
@@ -18,9 +18,18 @@ export default function PlayerScreen() {
   const history = useQuery({ queryKey: keys.history(playerId), queryFn: () => api.history(playerId) });
   const players = usePlayers(teamId);
   const [mergeOpen, setMergeOpen] = useState(false);
+  const [renaming, setRenaming] = useState<string | null>(null);
 
   const teamKeys = [keys.players(teamId), keys.team(teamId), keys.teams, ["team", teamId, "dashboard"], keys.history(playerId)];
   const claim = useAction(() => api.claimPlayer(playerId), { invalidate: teamKeys, errorTitle: "Couldn't claim" });
+  const rename = useAction(
+    (v: { name: string; old: string; aliases: string[] }) =>
+      api.updatePlayer(playerId, {
+        display_name: v.name,
+        aliases: v.aliases.includes(v.old) || v.old === v.name ? v.aliases : [...v.aliases, v.old],
+      }),
+    { invalidate: teamKeys, errorTitle: "Couldn't rename", onSuccess: () => setRenaming(null) },
+  );
   const setRole = useAction((role: "admin" | "member") => api.updatePlayer(playerId, { role }), { invalidate: teamKeys });
   const merge = useAction((into: string) => api.mergePlayers(teamId, playerId, into), {
     errorTitle: "Couldn't merge",
@@ -48,7 +57,26 @@ export default function PlayerScreen() {
             {!p.user_id ? <Badge text="Not on app" /> : null}
           </Row>
           {p.aliases.length ? <Muted>Also on scorecards as {p.aliases.join(", ")}</Muted> : null}
+          {isAdmin && renaming === null ? (
+            <Button small kind="ghost" title="Rename / nickname" onPress={() => setRenaming(p.display_name)} style={{ alignSelf: "flex-start" }} />
+          ) : null}
         </View>
+
+        {isAdmin && renaming !== null ? (
+          <Card style={{ gap: GAP.sm }}>
+            <Field label="Name in the app" value={renaming} onChangeText={setRenaming} autoCapitalize="words" hint="Used in the leaderboard and the WhatsApp summary, e.g. a nickname. Scorecards still match the old name." />
+            <Row>
+              <Button style={{ flex: 1 }} kind="secondary" title="Cancel" onPress={() => setRenaming(null)} />
+              <Button
+                style={{ flex: 1 }}
+                title="Save"
+                loading={rename.isPending}
+                disabled={!renaming.trim()}
+                onPress={() => rename.mutate({ name: renaming.trim(), old: p.display_name, aliases: p.aliases })}
+              />
+            </Row>
+          </Card>
+        ) : null}
 
         <Card style={{ gap: GAP.xs, alignItems: "center" }}>
           <Points value={total} signed={false} size={34} />
