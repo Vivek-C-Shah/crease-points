@@ -12,7 +12,7 @@ import { buildInjection, parseMessage, readPayload } from "@/lib/refresh";
 const FIXTURES = path.join(__dirname, "..", "..", "..", "mobile", "fixtures");
 
 function run(html: string, opts: { capture: boolean; maxAttempts?: number }): Promise<string[]> {
-  const dom = new JSDOM(html, { url: "https://cricheroes.com/scorecard/9001/x/y", runScripts: "outside-only" });
+  const dom = new JSDOM(html, { url: "https://cricheroes.com/scorecard/9001/x/y/scorecard", runScripts: "outside-only" });
   Object.defineProperty(dom.window.HTMLElement.prototype, "innerText", {
     get() {
       return this.textContent;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, Field, Screen } from "@/components/ui";
 import { api } from "@/lib/api";
 import { isIsoDate, today } from "@/lib/format";
-import { isCricheroesUrl, resolveShortLink } from "@/lib/links";
+import { isCricheroesUrl, matchLink } from "@/lib/links";
 import { useAction } from "@/lib/mutate";
 import { keys, useTeamId } from "@/lib/queries";
 
@@ -24,7 +24,7 @@ export default function NewMatch() {
         opponent: opponent.trim() || undefined,
         played_at: date || undefined,
         season: season.trim() || undefined,
-        source_url: url.trim() ? await resolveShortLink(url) : undefined,
+        source_url: url.trim() ? await matchLink(url) : undefined,
       }),
     {
       invalidate: [keys.matches(teamId)],

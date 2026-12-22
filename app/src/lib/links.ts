@@ -40,3 +40,19 @@ export async function resolveShortLink(url: string, fetchFn: typeof fetch = fetc
     return s;
   }
 }
+
+/**
+ * Points a match link at its scorecard tab. Match pages are /scorecard/<id>/<series>/<match>/<tab>,
+ * and other tabs (summary, info, mvp...) don't have the full batting and bowling tables.
+ */
+export function scorecardTab(url: string): string {
+  const m = /^(https?:\/\/[^/]+)\/scorecard\/(\d+)\/([^/?#]+)\/([^/?#]+)(?:\/([^/?#]+))?\/?(?:[?#].*)?$/i.exec(url.trim());
+  if (!m || !FULL.test(url.trim())) return url.trim();
+  if ((m[5] || "").toLowerCase() === "upcoming") return url.trim();
+  return `${m[1]}/scorecard/${m[2]}/${m[3]}/${m[4]}/scorecard`;
+}
+
+/** What the app stores for a pasted link: short links expanded, then moved to the scorecard tab. */
+export async function matchLink(url: string, fetchFn: typeof fetch = fetch): Promise<string> {
+  return scorecardTab(await resolveShortLink(url, fetchFn));
+}

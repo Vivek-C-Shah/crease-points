@@ -64,6 +64,20 @@
     return null;
   }
 
+  // Match pages are /scorecard/<id>/<series>/<match>/<tab>. Other tabs (summary, info, mvp...)
+  // show "top performer" cards with the same R/B/4s headers, which would be misread as a
+  // scorecard, so ask to be moved to the scorecard tab instead of reading them.
+  const parts = location.pathname.split("/").filter(Boolean);
+  if (parts[0] === "scorecard" && /^\d+$/.test(parts[1] || "") && parts.length >= 4) {
+    const tab = parts.length >= 5 ? parts[4].toLowerCase() : "";
+    if (tab !== "scorecard" && tab !== "upcoming") {
+      const redirect = location.origin + "/" + parts.slice(0, 4).concat("scorecard").join("/");
+      const msg = JSON.stringify({ ok: false, error: `Opened the ${tab || "match"} page, not the scorecard tab`, redirect, title: document.title });
+      if (window.ReactNativeWebView && !window.__creaseNoPost) window.ReactNativeWebView.postMessage(msg);
+      return msg;
+    }
+  }
+
   const teams = teamsFromTitle();
   const innings = [];
   let current = null;

@@ -32,6 +32,7 @@ export function buildInjection({ capture, maxAttempts = 25 }: { capture: boolean
       hasNextData: !!document.getElementById("__NEXT_DATA__")
     };
     if (${capture ? "true" : "false"}) msg.html = "<!DOCTYPE html>\\n" + document.documentElement.outerHTML;
+    try { sessionStorage.removeItem("__creaseHops"); } catch (e) {}
     window.ReactNativeWebView.postMessage(JSON.stringify(msg));
   }
   function attempt() {
@@ -42,6 +43,12 @@ export function buildInjection({ capture, maxAttempts = 25 }: { capture: boolean
       r = JSON.parse((0, eval)(SOURCE));
     } catch (e) {
       r = { ok: false, error: String(e && e.message || e) };
+    }
+    if (r.redirect) {
+      // Wrong tab (e.g. the match summary): move to the scorecard tab; the script runs again there.
+      var hops = 0;
+      try { hops = +sessionStorage.getItem("__creaseHops") || 0; sessionStorage.setItem("__creaseHops", String(hops + 1)); } catch (e) {}
+      if (hops < 2) { window.__creaseRunning = false; location.replace(r.redirect); return; }
     }
     if (r.ok || attempts >= ${maxAttempts}) { window.__creaseRunning = false; send(r); }
     else setTimeout(attempt, 1000);

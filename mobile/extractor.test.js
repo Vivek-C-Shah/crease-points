@@ -34,7 +34,7 @@ const stems = fs.readdirSync(DIR).filter((f) => f.endsWith(".html")).map((f) => 
 for (const stem of stems) {
   test(`extracts ${stem}`, () => {
     const meta = readJson(path.join(DIR, `${stem}.json`)) || {};
-    const url = meta.url || "https://cricheroes.com/scorecard/0/fixture/scorecard";
+    const url = meta.url || "https://cricheroes.com/scorecard/0/fixture/match/scorecard";
     const out = extract(fs.readFileSync(path.join(DIR, `${stem}.html`), "utf8"), url);
     assert.equal(out.ok, true, `extractor failed: ${out.error}`);
 
@@ -65,4 +65,19 @@ test("keeps the generic error for other pages without a scorecard", () => {
   const out = extract("<html><head><title>Something</title></head><body></body></html>",
     "https://cricheroes.com/scorecard/1/series/a-vs-b/scorecard");
   assert.equal(out.error, "No scorecard tables found");
+});
+
+test("asks for the scorecard tab instead of reading the match summary", () => {
+  // The summary tab has a top performers card with the same R/B/4s headers as a scorecard.
+  const html = "<html><head><title>MCC XI vs Bajrang XI</title></head><body><table>" +
+    "<tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr>" +
+    "<tr><td>Hiren Patel</td><td>39</td><td>18</td><td>4</td><td>3</td></tr></table></body></html>";
+  const out = extract(html, "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/summary");
+  assert.equal(out.ok, false);
+  assert.equal(out.redirect, "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard");
+  const bare = extract(html, "https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi");
+  assert.equal(bare.redirect, "https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard");
+  const tab = extract(html, "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard");
+  assert.equal(tab.ok, true);
+  assert.equal(tab.payload.innings[0].batting[0].runs, 39);
 });

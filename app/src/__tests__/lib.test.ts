@@ -1,7 +1,7 @@
 import { errorMessage } from "@/lib/api";
 import { changedCells } from "@/lib/fieldsheet";
 import { day, isIsoDate, monthLabel, pts } from "@/lib/format";
-import { isCricheroesUrl, isShortLink, resolveShortLink, targetFromShortPage } from "@/lib/links";
+import { isCricheroesUrl, isShortLink, matchLink, resolveShortLink, scorecardTab, targetFromShortPage } from "@/lib/links";
 import { guessOurTeam, parsePasted, readPayload, type RefreshMessage } from "@/lib/refresh";
 import { categoryOf, describe as describeRule, newRuleId } from "@/lib/rules";
 
@@ -131,5 +131,26 @@ describe("short links", () => {
     expect(await resolveShortLink(short, fakeFetch("", false))).toBe(short);
     const broken = (async () => { throw new Error("offline"); }) as unknown as typeof fetch;
     expect(await resolveShortLink(short, broken)).toBe(short);
+  });
+});
+
+describe("scorecard tab", () => {
+  const base = "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi";
+  it("moves match links to the scorecard tab", () => {
+    expect(scorecardTab(`${base}/summary`)).toBe(`${base}/scorecard`);
+    expect(scorecardTab(base)).toBe(`${base}/scorecard`);
+    expect(scorecardTab(`${base}/scorecard`)).toBe(`${base}/scorecard`);
+    expect(scorecardTab(`${base}/mvp?utm_source=x`)).toBe(`${base}/scorecard`);
+  });
+  it("leaves upcoming matches and other links alone", () => {
+    expect(scorecardTab(`${base}/upcoming`)).toBe(`${base}/upcoming`);
+    expect(scorecardTab("https://chshare.link/scorecard/qsz2FA")).toBe("https://chshare.link/scorecard/qsz2FA");
+    expect(scorecardTab("https://cricheroes.com/team-profile/1/x")).toBe("https://cricheroes.com/team-profile/1/x");
+  });
+  it("expands a share link and lands on the scorecard tab", async () => {
+    const page = '<meta property="og:url" content="https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi"/>';
+    const f = (async () => ({ ok: true, text: async () => page })) as unknown as typeof fetch;
+    expect(await matchLink("https://chshare.link/scorecard/qsz2FA", f)).toBe(
+      "https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard");
   });
 });
