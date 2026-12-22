@@ -1,0 +1,330 @@
+{
+ "url": "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard",
+ "title": "mcc xi vs bajrang xi - individual Scorecard | CricHeroes",
+ "extracted": {
+  "ok": true,
+  "payload": {
+   "source": "cricheroes",
+   "match_ref": "28608786",
+   "url": "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard",
+   "innings": [
+    {
+     "batting_team": "MCC XI",
+     "bowling_team": "BAJRANG XI",
+     "batting": [
+      {
+       "name": "Ronak",
+       "player_ref": "30053590",
+       "dismissal": "c Chirag Kapadiya b Jainam Dalal",
+       "runs": 0,
+       "balls": 1,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Rahul Shah",
+       "player_ref": "13363307",
+       "dismissal": "c Chirag Kapadiya b Bharat Sutaria",
+       "runs": 22,
+       "balls": 22,
+       "fours": 0,
+       "sixes": 1
+      },
+      {
+       "name": "Ajay Gajjar",
+       "player_ref": "46870348",
+       "dismissal": "c Karan Thakor .77 b Jainam Dalal",
+       "runs": 5,
+       "balls": 10,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Chetan",
+       "player_ref": "8747619",
+       "dismissal": "c Arjun Thakor b Hiren Patel",
+       "runs": 14,
+       "balls": 20,
+       "fours": 2,
+       "sixes": 0
+      },
+      {
+       "name": "Maulik vora",
+       "player_ref": "8226477",
+       "dismissal": "b Vivek Shah",
+       "runs": 16,
+       "balls": 15,
+       "fours": 0,
+       "sixes": 1
+      },
+      {
+       "name": "Gaurav Pandey",
+       "player_ref": "25374147",
+       "dismissal": "c&b Vivek Shah",
+       "runs": 5,
+       "balls": 9,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Parth Raval",
+       "player_ref": "1717253",
+       "dismissal": "c Chirag Kapadiya b Vivek Shah",
+       "runs": 30,
+       "balls": 20,
+       "fours": 5,
+       "sixes": 0
+      },
+      {
+       "name": "Pravin Chandrapal",
+       "player_ref": "28273417",
+       "dismissal": "c Chirag Kapadiya b Hiren Patel",
+       "runs": 4,
+       "balls": 9,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Jigar Panchal",
+       "player_ref": "21397860",
+       "dismissal": "not out",
+       "runs": 7,
+       "balls": 9,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Nirav",
+       "player_ref": "7792824",
+       "dismissal": "b Bharat Sutaria",
+       "runs": 2,
+       "balls": 4,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Rambhai Choudhary",
+       "player_ref": "23821191",
+       "dismissal": "not out",
+       "runs": 1,
+       "balls": 2,
+       "fours": 0,
+       "sixes": 0
+      }
+     ],
+     "bowling": [
+      {
+       "name": "Jainam Dalal",
+       "player_ref": "39039904",
+       "overs": "4",
+       "maidens": 0,
+       "runs": 24,
+       "wickets": 2,
+       "wides": 6,
+       "no_balls": 1
+      },
+      {
+       "name": "Hiren Patel",
+       "player_ref": "433995",
+       "overs": "4",
+       "maidens": 0,
+       "runs": 16,
+       "wickets": 2,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Vivek Shah",
+       "player_ref": "16045619",
+       "overs": "4",
+       "maidens": 0,
+       "runs": 27,
+       "wickets": 3,
+       "wides": 7,
+       "no_balls": 0
+      },
+      {
+       "name": "Soham Mistry",
+       "player_ref": "2128685",
+       "overs": "4",
+       "maidens": 0,
+       "runs": 44,
+       "wickets": 0,
+       "wides": 3,
+       "no_balls": 0
+      },
+      {
+       "name": "Bharat Sutaria",
+       "player_ref": "11379506",
+       "overs": "4",
+       "maidens": 0,
+       "runs": 18,
+       "wickets": 2,
+       "wides": 5,
+       "no_balls": 0
+      }
+     ],
+     "did_not_bat": [
+      "Smeet Vyas"
+     ]
+    },
+    {
+     "batting_team": "BAJRANG XI",
+     "bowling_team": "MCC XI",
+     "batting": [
+      {
+       "name": "Darshan 04",
+       "player_ref": "975732",
+       "dismissal": "c Rahul Shah b Ronak",
+       "runs": 36,
+       "balls": 20,
+       "fours": 5,
+       "sixes": 1
+      },
+      {
+       "name": "Chandresh Pawar",
+       "player_ref": "884555",
+       "dismissal": "not out",
+       "runs": 30,
+       "balls": 31,
+       "fours": 1,
+       "sixes": 1
+      },
+      {
+       "name": "Arjun Thakor",
+       "player_ref": "14843297",
+       "dismissal": "c Gaurav Pandey b Chetan",
+       "runs": 8,
+       "balls": 9,
+       "fours": 1,
+       "sixes": 0
+      },
+      {
+       "name": "Nirav Shah",
+       "player_ref": "951940",
+       "dismissal": "c Maulik vora b Parth Raval",
+       "runs": 2,
+       "balls": 4,
+       "fours": 0,
+       "sixes": 0
+      },
+      {
+       "name": "Hiren Patel",
+       "player_ref": "433995",
+       "dismissal": "c Rahul Shah b Maulik vora",
+       "runs": 38,
+       "balls": 18,
+       "fours": 4,
+       "sixes": 3
+      },
+      {
+       "name": "Karan Thakor .77",
+       "player_ref": "7208246",
+       "dismissal": "not out",
+       "runs": 16,
+       "balls": 5,
+       "fours": 1,
+       "sixes": 2
+      }
+     ],
+     "bowling": [
+      {
+       "name": "smeet vyas",
+       "player_ref": "8228859",
+       "overs": "3",
+       "maidens": 0,
+       "runs": 20,
+       "wickets": 0,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Rahul Shah",
+       "player_ref": "13363307",
+       "overs": "1",
+       "maidens": 0,
+       "runs": 15,
+       "wickets": 0,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Ronak",
+       "player_ref": "30053590",
+       "overs": "2",
+       "maidens": 0,
+       "runs": 23,
+       "wickets": 1,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Chetan",
+       "player_ref": "8747619",
+       "overs": "3",
+       "maidens": 0,
+       "runs": 13,
+       "wickets": 1,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Parth Raval",
+       "player_ref": "1717253",
+       "overs": "2",
+       "maidens": 0,
+       "runs": 8,
+       "wickets": 1,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Maulik vora",
+       "player_ref": "8226477",
+       "overs": "2",
+       "maidens": 0,
+       "runs": 24,
+       "wickets": 1,
+       "wides": 1,
+       "no_balls": 0
+      },
+      {
+       "name": "Rambhai Choudhary",
+       "player_ref": "23821191",
+       "overs": "1",
+       "maidens": 0,
+       "runs": 21,
+       "wickets": 0,
+       "wides": 0,
+       "no_balls": 0
+      },
+      {
+       "name": "Gaurav Pandey",
+       "player_ref": "25374147",
+       "overs": "0.3",
+       "maidens": 0,
+       "runs": 7,
+       "wickets": 0,
+       "wides": 0,
+       "no_balls": 0
+      }
+     ],
+     "did_not_bat": [
+      "Chirag Kapadiya",
+      "Sonang Desai",
+      "Deval Bhatt",
+      "Soham Mistry",
+      "Nitesh Gupta",
+      "Bharat Sutaria",
+      "Vivek Shah",
+      "Smit Chavda",
+      "Jainam Dalal",
+      "Sagar Rathod",
+      "Kunal"
+     ]
+    }
+   ]
+  },
+  "hasNextData": false
+ }
+}
