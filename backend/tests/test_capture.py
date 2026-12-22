@@ -1,6 +1,8 @@
 import json
 
-from tests.conftest import login
+import pytest
+
+from tests.conftest import REMOTE, login
 from tests.test_api import setup_team
 
 
@@ -12,6 +14,7 @@ def test_capture_off_by_default(client, monkeypatch):
     assert r.status_code == 404
 
 
+@pytest.mark.skipif(bool(REMOTE), reason="the Worker has no disk; capture is local-only")
 def test_capture_saves_page_for_admins_only(client, monkeypatch, tmp_path):
     monkeypatch.setenv("CAPTURE_DIR", str(tmp_path))
     admin, team = setup_team(client)

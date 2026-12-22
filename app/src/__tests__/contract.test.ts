@@ -92,9 +92,9 @@ run("API contract", () => {
     expect((await api.publish(match.id)).status).toBe("published");
     const dash = await api.dashboard(team.id, { month: "2026-12" });
     expect(dash.summary.matches).toBe(1);
-    // 55* (override) all-rounder slab +10, SR +5, wicket +5, economy 8.1 -5, 4 extras in 4 overs -5, dropped -10 = 0
+    // 55* (override) all-rounder slab +10, SR +5, 6 fours +5, wicket +5, economy 8.1 -5, 4 extras in 4 overs -5, dropped -10 = 5
     const row = dash.leaderboard.find((r) => r.display_name === "Vivek Shah")!;
-    expect(row.points).toBe(0);
+    expect(row.points).toBe(5);
     expect(row.by_category.fielding).toBe(-10);
     expect(dash.top3[0].rank).toBe(1);
     expect((await api.dashboard(team.id, { from_date: "2027-01-01", to_date: "2027-01-31" })).summary.matches).toBe(0);

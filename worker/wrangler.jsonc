@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "creasepoints-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "creasepoints",
+      "database_id": "REPLACE_WITH_ID_FROM_wrangler_d1_create",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Free deploy: no SMS provider, so the code is shown in the app and a team code is needed
+  // to sign in. Secrets (not here): JWT_SECRET, BOOTSTRAP_CODE, and MSG91_* if SMS is added.
+  "vars": {
+    "OTP_PROVIDER": "dev",
+    "OTP_DEV_ECHO": "true",
+    "LOGIN_MODE": "team_code",
+    "PUBLIC_URL": "https://creasepoints-api.fintrack-money.workers.dev",
+    "APK_URL": ""
+  }
+}
