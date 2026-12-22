@@ -11,6 +11,7 @@ export const User = z.object({ id, phone: z.string(), name: nullableStr });
 export type User = z.infer<typeof User>;
 
 export const OtpStartOut = z.object({ phone: z.string(), sent: z.boolean(), dev_code: z.string().optional() });
+export const AuthConfig = z.object({ login_mode: z.string(), sms: z.boolean(), apk_url: z.string().nullable() });
 export const TokenOut = z.object({ access_token: z.string(), token_type: z.string(), user: User });
 
 export const Role = z.enum(["admin", "member"]);
@@ -24,7 +25,8 @@ export const Team = z.object({
 });
 export type Team = z.infer<typeof Team>;
 
-export const MyTeam = Team.extend({ my_role: Role, my_player_id: id });
+// join_code: admins only, and only from the Cloudflare backend; null or missing otherwise.
+export const MyTeam = Team.extend({ my_role: Role, my_player_id: id, join_code: z.string().nullish() });
 export type MyTeam = z.infer<typeof MyTeam>;
 
 export const Player = z.object({

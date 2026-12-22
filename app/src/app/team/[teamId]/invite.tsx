@@ -7,7 +7,7 @@ import { Button, Card, Chip, Field, H2, Label, Muted, Notice, Row, Screen } from
 import { api } from "@/lib/api";
 import { day } from "@/lib/format";
 import { useAction } from "@/lib/mutate";
-import { useTeamId } from "@/lib/queries";
+import { keys, useTeam, useTeamId } from "@/lib/queries";
 import type { Invite } from "@/lib/schemas";
 
 const USES = [1, 5, 20];
@@ -27,6 +27,11 @@ export default function InviteScreen() {
     () => api.createInvite(teamId, { phone: phone.trim() || undefined, max_uses: phone.trim() ? 1 : uses, expires_in_hours: hours }),
     { onSuccess: setInvite },
   );
+  const { data: team } = useTeam();
+  const rotate = useAction(() => api.rotateJoinCode(teamId), { invalidate: [keys.team(teamId), keys.teams] });
+  const codeMessage = team?.join_code
+    ? `Join ${team.name} on CreasePoints to track your match points.\n1. Get the Android app: https://github.com/Vivek-C-Shah/crease-points/releases/latest\n2. Sign in with your number and team code ${team.join_code}`
+    : "";
   const revoke = useAction((token: string) => api.revokeInvite(teamId, token), { onSuccess: () => setInvite(null) });
 
   async function openWhatsApp(inv: Invite) {
@@ -40,6 +45,29 @@ export default function InviteScreen() {
 
   return (
     <Screen>
+      {team?.join_code ? (
+        <Card style={{ gap: GAP.md }}>
+          <Label>Team code</Label>
+          <Text selectable style={{ fontSize: 34, letterSpacing: 6, fontWeight: "800", color: C.ink }}>{team.join_code}</Text>
+          <Muted>Anyone with this code can sign in and join the team. Share it in your team group.</Muted>
+          <Button
+            title="Share code on WhatsApp"
+            onPress={() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(codeMessage)}`).catch(() => Share.share({ message: codeMessage }))}
+          />
+          <Row>
+            <Button
+              style={{ flex: 1 }}
+              kind="secondary"
+              title="Copy code"
+              onPress={async () => {
+                await Clipboard.setStringAsync(team.join_code!);
+                Alert.alert("Copied", "Team code copied.");
+              }}
+            />
+            <Button style={{ flex: 1 }} kind="ghost" title="New code" onPress={() => rotate.mutate(undefined)} loading={rotate.isPending} />
+          </Row>
+        </Card>
+      ) : null}
       {!invite ? (
         <Card style={{ gap: GAP.md }}>
           <Field

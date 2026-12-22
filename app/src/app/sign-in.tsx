@@ -12,6 +12,7 @@ export default function SignIn() {
   const { signIn, pendingInvite } = useAuth();
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState("");
+  const [teamCode, setTeamCode] = useState("");
   const [normalized, setNormalized] = useState("");
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
@@ -23,7 +24,10 @@ export default function SignIn() {
     setBusy(true);
     setError(null);
     try {
-      const r = await api.otpStart(phone);
+      const r = await api.otpStart(phone, {
+        team_code: teamCode.trim() || undefined,
+        invite_token: !teamCode.trim() && pendingInvite ? pendingInvite : undefined,
+      });
       setNormalized(r.phone);
       setDevCode(r.dev_code);
       setStep("code");
@@ -79,12 +83,24 @@ export default function SignIn() {
                 hint="Indian numbers can skip +91."
                 onSubmitEditing={sendCode}
               />
+              {pendingInvite ? null : (
+                <Field
+                  label="Team code"
+                  value={teamCode}
+                  onChangeText={(t) => setTeamCode(t.toUpperCase())}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                  placeholder="6 letters from your admin"
+                  hint="Your team admin shares it on WhatsApp. It keeps strangers out."
+                  onSubmitEditing={sendCode}
+                />
+              )}
               <Button title="Send code" onPress={sendCode} loading={busy} disabled={phone.replace(/\D/g, "").length < 10} />
             </>
           ) : (
             <>
-              <Muted>Code sent to {normalized}.</Muted>
-              {devCode ? <Notice>Dev server code: {devCode}</Notice> : null}
+              <Muted>{devCode ? `Signing in as ${normalized}.` : `Code sent to ${normalized}.`}</Muted>
+              {devCode ? <Notice tone="good">Your sign-in code: {devCode}</Notice> : null}
               <Field
                 label="Code"
                 value={code}

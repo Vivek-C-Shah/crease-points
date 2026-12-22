@@ -99,10 +99,13 @@ export type DashboardQuery = {
 
 export const api = {
   // auth
-  otpStart: (phone: string) => request("POST", "/auth/otp/start", S.OtpStartOut, { phone }),
+  // team_code / invite_token are needed when the server runs with LOGIN_MODE=team_code.
+  otpStart: (phone: string, codes: { team_code?: string; invite_token?: string } = {}) =>
+    request("POST", "/auth/otp/start", S.OtpStartOut, { phone, ...codes }),
   otpVerify: (phone: string, code: string, name?: string) =>
     request("POST", "/auth/otp/verify", S.TokenOut, { phone, code, name: name || undefined }),
   me: () => request("GET", "/auth/me", S.User),
+  authConfig: () => request("GET", "/auth/config", S.AuthConfig),
   updateMe: (name: string) => request("PATCH", "/auth/me", S.User, { name }),
 
   // teams
@@ -112,6 +115,7 @@ export const api = {
     request("POST", "/teams", S.MyTeam, body),
   updateTeam: (teamId: string, body: { name?: string; cricheroes_team_name?: string | null }) =>
     request("PATCH", `/teams/${teamId}`, S.Team, body),
+  rotateJoinCode: (teamId: string) => request("POST", `/teams/${teamId}/join-code`, S.MyTeam),
   leaveTeam: (teamId: string) => request("POST", `/teams/${teamId}/leave`, null),
 
   // players
