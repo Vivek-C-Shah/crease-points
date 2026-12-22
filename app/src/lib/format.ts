@@ -38,8 +38,3 @@ export function isIsoDate(s: string): boolean {
 export function matchTitle(m: { opponent: string | null }): string {
   return m.opponent ? `vs ${m.opponent}` : "Match";
 }
-
-/** Light check that a pasted link is a CricHeroes scorecard. */
-export function isCricheroesUrl(s: string): boolean {
-  return /^https?:\/\/(www\.)?cricheroes\.(com|in)\//i.test(s.trim());
-}

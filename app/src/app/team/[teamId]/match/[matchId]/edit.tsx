@@ -4,7 +4,8 @@ import { Alert } from "react-native";
 
 import { Button, ErrorBox, Field, Loading, Screen } from "@/components/ui";
 import { api } from "@/lib/api";
-import { isCricheroesUrl, isIsoDate } from "@/lib/format";
+import { isIsoDate } from "@/lib/format";
+import { isCricheroesUrl, resolveShortLink } from "@/lib/links";
 import { useAction } from "@/lib/mutate";
 import { keys, useMatch, useTeamId } from "@/lib/queries";
 import type { Match } from "@/lib/schemas";
@@ -30,12 +31,12 @@ function EditMatchForm({ match: m }: { match: Match }) {
 
   const invalidate = [keys.match(matchId), keys.matches(teamId), ["team", teamId, "dashboard"]];
   const save = useAction(
-    () =>
+    async () =>
       api.updateMatch(matchId, {
         opponent: form.opponent.trim() || null,
         played_at: form.played_at || null,
         season: form.season.trim() || null,
-        source_url: form.source_url.trim() || null,
+        source_url: form.source_url.trim() ? await resolveShortLink(form.source_url) : null,
       }),
     { invalidate, onSuccess: () => router.back() },
   );

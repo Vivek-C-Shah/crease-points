@@ -3,7 +3,8 @@ import { useState } from "react";
 
 import { Button, Field, Screen } from "@/components/ui";
 import { api } from "@/lib/api";
-import { isCricheroesUrl, isIsoDate, today } from "@/lib/format";
+import { isIsoDate, today } from "@/lib/format";
+import { isCricheroesUrl, resolveShortLink } from "@/lib/links";
 import { useAction } from "@/lib/mutate";
 import { keys, useTeamId } from "@/lib/queries";
 
@@ -18,12 +19,12 @@ export default function NewMatch() {
   const urlBad = !!url.trim() && !isCricheroesUrl(url);
   const dateBad = !!date && !isIsoDate(date);
   const create = useAction(
-    () =>
+    async () =>
       api.createMatch(teamId, {
         opponent: opponent.trim() || undefined,
         played_at: date || undefined,
         season: season.trim() || undefined,
-        source_url: url.trim() || undefined,
+        source_url: url.trim() ? await resolveShortLink(url) : undefined,
       }),
     {
       invalidate: [keys.matches(teamId)],
@@ -43,7 +44,7 @@ export default function NewMatch() {
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="url"
-        placeholder="https://cricheroes.com/scorecard/..."
+        placeholder="https://chshare.link/scorecard/..."
         hint="In CricHeroes, open the match, tap Share and copy the link."
         error={urlBad ? "That doesn't look like a CricHeroes link." : undefined}
       />

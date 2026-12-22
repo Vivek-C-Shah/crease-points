@@ -1,6 +1,7 @@
 import { errorMessage } from "@/lib/api";
 import { changedCells } from "@/lib/fieldsheet";
-import { day, isCricheroesUrl, isIsoDate, monthLabel, pts } from "@/lib/format";
+import { day, isIsoDate, monthLabel, pts } from "@/lib/format";
+import { isCricheroesUrl, isShortLink, resolveShortLink, targetFromShortPage } from "@/lib/links";
 import { guessOurTeam, parsePasted, readPayload, type RefreshMessage } from "@/lib/refresh";
 import { categoryOf, describe as describeRule, newRuleId } from "@/lib/rules";
 
@@ -24,6 +25,8 @@ describe("format", () => {
     expect(isIsoDate("21-12-2026")).toBe(false);
     expect(isCricheroesUrl("https://cricheroes.com/scorecard/1/x")).toBe(true);
     expect(isCricheroesUrl("https://example.com/scorecard")).toBe(false);
+    expect(isCricheroesUrl("https://chshare.link/scorecard/qsz2FA")).toBe(true);
+    expect(isShortLink("https://cricheroes.in/scorecard/1/x")).toBe(false);
   });
 });
 
@@ -98,5 +101,35 @@ describe("rules", () => {
   it("makes unique ids", () => {
     expect(newRuleId("Direct hit!", "manual", [])).toBe("manual_direct_hit");
     expect(newRuleId("Duck", "threshold", ["duck", "duck_2"])).toBe("duck_3");
+  });
+});
+
+describe("short links", () => {
+  // Trimmed from the page https://chshare.link/scorecard/qsz2FA served on 2026-12-22.
+  const page =
+    '<meta property="og:url" content="https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi"/>' +
+    '<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"id":"qsz2FA","link_data":' +
+    '{"url":"https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi","utm_source":"app_share_android"}}}}</script>';
+  const full = "https://cricheroes.in/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi";
+  const fakeFetch = (body: string, ok = true) =>
+    (async () => ({ ok, text: async () => body })) as unknown as typeof fetch;
+
+  it("finds the scorecard address in the short link page", () => {
+    expect(targetFromShortPage(page)).toBe(full);
+    expect(targetFromShortPage('<meta property="og:url" content="' + full + '"/>')).toBe(full);
+    expect(targetFromShortPage("<html>nothing here</html>")).toBeNull();
+    expect(targetFromShortPage('<meta property="og:url" content="https://evil.example/x"/>')).toBeNull();
+  });
+
+  it("resolves short links and leaves everything else alone", async () => {
+    expect(await resolveShortLink(" https://chshare.link/scorecard/qsz2FA ", fakeFetch(page))).toBe(full);
+    expect(await resolveShortLink("https://cricheroes.com/scorecard/1/x", fakeFetch(page))).toBe("https://cricheroes.com/scorecard/1/x");
+  });
+
+  it("keeps the short link when the lookup fails", async () => {
+    const short = "https://chshare.link/scorecard/qsz2FA";
+    expect(await resolveShortLink(short, fakeFetch("", false))).toBe(short);
+    const broken = (async () => { throw new Error("offline"); }) as unknown as typeof fetch;
+    expect(await resolveShortLink(short, broken)).toBe(short);
   });
 });

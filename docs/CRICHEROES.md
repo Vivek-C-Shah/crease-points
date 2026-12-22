@@ -16,6 +16,10 @@ If extraction fails, the admin can enter the same payload by hand (manual entry 
 
 > Check CricHeroes' terms of use before launch, and consider asking them for partner / API access. The adapter boundary (`ScorecardPayload`) means swapping in an official feed later changes nothing else.
 
+## Share links
+
+The Share button in the CricHeroes app gives short links such as `https://chshare.link/scorecard/qsz2FA`. That page is not behind Cloudflare. It carries the full address (`https://cricheroes.in/scorecard/<id>/...`) in its `__NEXT_DATA__` (`link_data.url`) and in `og:url`, then moves the browser on with a script. When a match is saved, the app fetches the short page on the phone and stores the full address (`app/src/lib/links.ts`). If that lookup fails it keeps the short link, and Refresh still works because the WebView follows the redirect. Refresh also refuses non-web navigations (`intent:`, `market:`), so a banner can't pull the user out to the CricHeroes app.
+
 ## Payload
 
 ```json

@@ -127,6 +127,8 @@ export default function RefreshScreen() {
           domStorageEnabled
           sharedCookiesEnabled
           setSupportMultipleWindows={false}
+          // Stay in the page: a short link or banner may try to open the CricHeroes app or Play Store.
+          onShouldStartLoadWithRequest={(r) => /^(https?|about|data|blob):/i.test(r.url)}
         />
       </View>
 
