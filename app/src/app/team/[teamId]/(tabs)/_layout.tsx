@@ -1,53 +1,49 @@
 import { Tabs, useRouter } from "expo-router";
-import { Text, View, type ColorValue } from "react-native";
+import { Pressable, Text } from "react-native";
 
-import { C } from "@/components/theme";
-import { Button } from "@/components/ui";
+import { Icon } from "@/components/icon";
+import { TabBar } from "@/components/tabbar";
+import { C, F } from "@/components/theme";
 import { useTeam } from "@/lib/queries";
-
-function Icon({ glyph, color }: { glyph: string; color: ColorValue }) {
-  return (
-    <View style={{ width: 28, alignItems: "center" }}>
-      <Text style={{ color, fontSize: 18, fontWeight: "700" }}>{glyph}</Text>
-    </View>
-  );
-}
 
 export default function TeamTabs() {
   const router = useRouter();
   const { data: team } = useTeam();
   return (
     <Tabs
+      tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
         headerStyle: { backgroundColor: C.bg },
         headerShadowVisible: false,
-        headerTitleStyle: { color: C.ink, fontWeight: "700" },
+        headerTitleStyle: { color: C.ink, fontFamily: F.display, fontSize: 24 },
         sceneStyle: { backgroundColor: C.bg },
-        tabBarActiveTintColor: C.primary,
-        tabBarInactiveTintColor: C.faint,
-        tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line },
-        headerLeft: () => <Button small kind="ghost" title="Teams" onPress={() => router.navigate("/")} />,
+        headerLeft: () => (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Switch team"
+            onPress={() => router.navigate("/")}
+            hitSlop={8}
+            style={({ pressed }) => ({
+              marginLeft: 12,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 4,
+              backgroundColor: C.primarySoft,
+              borderRadius: 999,
+              paddingHorizontal: 12,
+              paddingVertical: 6,
+              opacity: pressed ? 0.7 : 1,
+            })}>
+            <Icon name="back" size={16} color={C.primary} />
+            <Text style={{ color: C.primary, fontWeight: "700", fontSize: 13 }}>Teams</Text>
+          </Pressable>
+        ),
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{ title: team?.name ?? "Dashboard", tabBarLabel: "Dashboard", tabBarIcon: ({ color }) => <Icon glyph="★" color={color} /> }}
-      />
-      <Tabs.Screen
-        name="ranking"
-        options={{ title: "Ranking", tabBarIcon: ({ color }) => <Icon glyph="▲" color={color} /> }}
-      />
-      <Tabs.Screen
-        name="matches"
-        options={{ title: "Matches", tabBarIcon: ({ color }) => <Icon glyph="●" color={color} /> }}
-      />
-      <Tabs.Screen
-        name="squad"
-        options={{ title: "Squad", tabBarIcon: ({ color }) => <Icon glyph="☰" color={color} /> }}
-      />
-      <Tabs.Screen
-        name="more"
-        options={{ title: "More", tabBarIcon: ({ color }) => <Icon glyph="⋯" color={color} /> }}
-      />
+      <Tabs.Screen name="index" options={{ title: team?.name ?? "Home", tabBarLabel: "Home" }} />
+      <Tabs.Screen name="ranking" options={{ title: "Ranking" }} />
+      <Tabs.Screen name="matches" options={{ title: "Matches" }} />
+      <Tabs.Screen name="squad" options={{ title: "Squad" }} />
+      <Tabs.Screen name="more" options={{ title: "More" }} />
     </Tabs>
   );
 }

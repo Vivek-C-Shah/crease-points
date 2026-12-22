@@ -1,3 +1,9 @@
+import {
+  BarlowCondensed_700Bold,
+  BarlowCondensed_800ExtraBold,
+  BarlowCondensed_800ExtraBold_Italic,
+  useFonts,
+} from "@expo-google-fonts/barlow-condensed";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -10,9 +16,15 @@ import { AuthProvider, useAuth } from "@/lib/auth";
 
 SplashScreen.preventAutoHideAsync();
 
-
 function RootStack() {
-  const { ready, user } = useAuth();
+  const { ready: authReady, user } = useAuth();
+  const [fontsLoaded, fontError] = useFonts({
+    BarlowCondensed_700Bold,
+    BarlowCondensed_800ExtraBold,
+    BarlowCondensed_800ExtraBold_Italic,
+  });
+  // A font that fails to load falls back to the system font rather than blocking the app.
+  const ready = authReady && (fontsLoaded || !!fontError);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();

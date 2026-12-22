@@ -1,12 +1,14 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 
-import { GAP } from "@/components/theme";
-import { Badge, Button, Card, Chip, Divider, ErrorBox, Field, H1, H2, ListItem, Loading, Muted, Points, Row, Screen } from "@/components/ui";
+import { TrendBars } from "@/components/charts";
+import { Appear } from "@/components/cricket";
+import { C, F, GAP } from "@/components/theme";
+import { Avatar, Badge, Button, Card, Chip, Divider, ErrorBox, Field, H2, Hero, Label, ListItem, Loading, Muted, Points, Row, Screen, Section } from "@/components/ui";
 import { api } from "@/lib/api";
-import { day } from "@/lib/format";
+import { day, pts } from "@/lib/format";
 import { useAction } from "@/lib/mutate";
 import { keys, usePlayers, useTeam } from "@/lib/queries";
 
@@ -39,28 +41,45 @@ export default function PlayerScreen() {
     },
   });
 
-  if (history.isPending) return <Loading />;
+  if (history.isPending) return <Loading label="Pulling up the stats…" />;
   if (history.error) return <Screen><ErrorBox error={history.error} onRetry={history.refetch} /></Screen>;
   const { player: p, matches, total } = history.data;
   const isMe = p.id === team?.my_player_id;
   const others = (players.data ?? []).filter((o) => o.id !== p.id);
+  const best = matches.length ? Math.max(...matches.map((m) => m.points)) : 0;
+  const avg = matches.length ? total / matches.length : 0;
 
   return (
     <>
       <Stack.Screen options={{ title: p.display_name }} />
       <Screen refreshing={history.isRefetching} onRefresh={history.refetch}>
-        <View style={{ gap: GAP.xs }}>
-          <H1>{p.display_name}</H1>
-          <Row>
-            {isMe ? <Badge text="You" tone="good" /> : null}
-            {p.role === "admin" ? <Badge text="Admin" tone="good" /> : null}
-            {!p.user_id ? <Badge text="Not on app" /> : null}
-          </Row>
-          {p.aliases.length ? <Muted>Also on scorecards as {p.aliases.join(", ")}</Muted> : null}
-          {isAdmin && renaming === null ? (
-            <Button small kind="ghost" title="Rename / nickname" onPress={() => setRenaming(p.display_name)} style={{ alignSelf: "flex-start" }} />
-          ) : null}
-        </View>
+        <Appear>
+          <Hero>
+            <Row style={{ gap: GAP.md }}>
+              <Avatar name={p.display_name} size={68} ring={isMe ? C.gold : "rgba(255,255,255,0.35)"} />
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={{ color: "#FFFFFF", fontFamily: F.display, fontSize: 30, lineHeight: 32 }} numberOfLines={2}>
+                  {p.display_name}
+                </Text>
+                <Row style={{ flexWrap: "wrap", gap: 6 }}>
+                  {isMe ? <Badge text="You" tone="warn" /> : null}
+                  {p.role === "admin" ? <Badge text="Admin" tone="info" /> : null}
+                  {!p.user_id ? <Badge text="Not on app" /> : null}
+                </Row>
+              </View>
+            </Row>
+            <Row style={{ justifyContent: "space-between" }}>
+              <HeroStat label="Points" value={pts(total)} big />
+              <HeroStat label="Matches" value={String(matches.length)} />
+              <HeroStat label="Per match" value={pts(avg)} />
+              <HeroStat label="Best" value={pts(best)} />
+            </Row>
+            {p.aliases.length ? <Text style={{ color: C.navySoft }}>Also on scorecards as {p.aliases.join(", ")}</Text> : null}
+          </Hero>
+        </Appear>
+        {isAdmin && renaming === null ? (
+          <Button small kind="secondary" icon="edit" title="Rename / nickname" onPress={() => setRenaming(p.display_name)} style={{ alignSelf: "flex-start" }} />
+        ) : null}
 
         {isAdmin && renaming !== null ? (
           <Card style={{ gap: GAP.sm }}>
@@ -77,13 +96,6 @@ export default function PlayerScreen() {
             </Row>
           </Card>
         ) : null}
-
-        <Card style={{ gap: GAP.xs, alignItems: "center" }}>
-          <Points value={total} signed={false} size={34} />
-          <Muted>
-            points from {matches.length} published {matches.length === 1 ? "match" : "matches"}
-          </Muted>
-        </Card>
 
         {!p.user_id && !isMe ? (
           <Card style={{ gap: GAP.sm }}>
@@ -138,13 +150,16 @@ export default function PlayerScreen() {
           </Card>
         ) : null}
 
-        <H2>Matches</H2>
+        <Section title="Match history" color={C.primary} />
         {matches.length === 0 ? (
           <Muted>No published matches yet.</Muted>
         ) : (
           <Card style={{ padding: 0, overflow: "hidden" }}>
+            <View style={{ padding: GAP.lg, paddingBottom: GAP.sm }}>
+              <TrendBars values={[...matches].reverse().map((m) => ({ key: m.match_id, value: m.points }))} />
+            </View>
             {matches.map((m, i) => (
-              <View key={m.match_id}>
+              <Appear key={m.match_id} i={i}>
                 {i > 0 ? <Divider /> : null}
                 <ListItem
                   title={m.opponent ? `vs ${m.opponent}` : "Match"}
@@ -152,11 +167,20 @@ export default function PlayerScreen() {
                   right={<Points value={m.points} signed={false} />}
                   onPress={() => router.push(`/team/${teamId}/match/${m.match_id}`)}
                 />
-              </View>
+              </Appear>
             ))}
           </Card>
         )}
       </Screen>
     </>
+  );
+}
+
+function HeroStat({ label, value, big }: { label: string; value: string; big?: boolean }) {
+  return (
+    <View>
+      <Label style={{ color: C.navySoft }}>{label}</Label>
+      <Text style={{ color: big ? C.gold : "#FFFFFF", fontFamily: F.display, fontSize: big ? 36 : 26, lineHeight: big ? 40 : 30 }}>{value}</Text>
+    </View>
   );
 }

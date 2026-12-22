@@ -71,5 +71,5 @@ In dev, `POST /auth/otp/start` returns the code as `dev_code`. Set `OTP_PROVIDER
 | M1 Scoring engine, rules, schema | Done |
 | M2 Backend API | Done |
 | M3 Scorecard adapter + phone extractor | Done. Calibrated on a real CricHeroes page captured on a phone (reads the page's embedded scorecard data) |
-| M4 Expo app | Built and running on a phone via Expo Go. Includes the Ranking tab (current month by default) and the WhatsApp match summary |
+| M4 Expo app | Built and running on a phone via Expo Go. Includes the Ranking tab (current month by default), the WhatsApp match summary, and the cricket themed redesign (floating tab bar, colour, animations) |
 | M5 Beta with a real team | Later |

@@ -55,14 +55,25 @@ src/app/                    routes (Expo Router)
   sign-in.tsx               phone OTP
   index.tsx                 your teams
   invite/[token].tsx        invite preview and accept (deep link target)
-  team/[teamId]/(tabs)/     dashboard, matches, squad, more
+  team/[teamId]/(tabs)/     home, ranking, matches, squad, more
   team/[teamId]/match/      new, detail, refresh (WebView), manual entry, field sheet, stat corrections
   team/[teamId]/rules/      rules list and editor
   team/[teamId]/player/     player profile, claim, merge, roles
 src/lib/                    API client, Zod schemas, auth, query hooks, Refresh script builder
-src/components/             UI kit, charts, theme
+src/components/             UI kit, charts, theme, icons, tab bar, cricket animations
 scripts/sync-extractor.js   embeds mobile/scorecard-extractor.js (runs before npm start)
 ```
+
+## Look and feel
+
+Cricket palette (pitch green, ball red, scoreboard navy, trophy gold on cream), Barlow Condensed
+for headings and numbers, and one icon set (SF Symbols on iOS, Material Symbols on Android and web).
+The tokens live in `src/components/theme.ts`; the full style lock, with contrast checks, is in
+`.tastemaker/style-lock.md` at the repo root. Change colours there, not inline in screens.
+
+Motion uses Reanimated and runs in Expo Go: a bouncing ball while loading, a ball knocking the
+stumps on empty screens, a podium that grows, rows that fade up, and a tab bar highlight that
+springs between tabs. All of it respects the phone's reduce motion setting.
 
 Members get read-only screens; admin actions are hidden unless `my_role` is `admin`.
 The server still enforces every permission.

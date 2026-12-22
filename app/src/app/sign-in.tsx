@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { C, GAP } from "@/components/theme";
-import { Button, Field, H1, Muted, Notice, Txt } from "@/components/ui";
+import { Appear, StumpsHit } from "@/components/cricket";
+import { C, F, GAP, R } from "@/components/theme";
+import { Button, Card, Field, Hero, Muted, Notice } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
@@ -49,12 +50,20 @@ export default function SignIn() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-        <View style={{ flex: 1, padding: GAP.xl, justifyContent: "center", gap: GAP.lg }}>
-          <View style={{ gap: GAP.xs }}>
-            <H1 style={{ fontSize: 32, color: C.primary }}>CreasePoints</H1>
-            <Txt>Points for every run, wicket, catch and misfield.</Txt>
-          </View>
+        <ScrollView contentContainerStyle={{ flexGrow: 1, padding: GAP.lg, justifyContent: "center", gap: GAP.lg }} keyboardShouldPersistTaps="handled">
+          <Appear>
+            <Hero style={{ alignItems: "center", paddingVertical: GAP.xl, borderRadius: R.lg }}>
+              <View style={{ backgroundColor: "rgba(255,255,255,0.9)", borderRadius: R.md, paddingHorizontal: GAP.md, paddingTop: GAP.sm }}>
+                <StumpsHit height={60} />
+              </View>
+              <Text style={{ fontFamily: F.displayItalic, fontSize: 46, color: "#FFFFFF", lineHeight: 50 }}>
+                Crease<Text style={{ color: C.gold }}>Points</Text>
+              </Text>
+              <Text style={{ color: C.navySoft, textAlign: "center", fontSize: 15 }}>Points for every run, wicket, catch and misfield.</Text>
+            </Hero>
+          </Appear>
 
+          <Card style={{ gap: GAP.lg }}>
           {pendingInvite ? <Notice tone="good">Sign in to join your team.</Notice> : null}
 
           {step === "phone" ? (
@@ -108,7 +117,8 @@ export default function SignIn() {
             </>
           )}
           {error ? <Notice tone="bad">{error}</Notice> : null}
-        </View>
+          </Card>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

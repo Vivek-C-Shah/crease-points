@@ -2,8 +2,9 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, Text, View } from "react-native";
 
-import { C, GAP } from "@/components/theme";
-import { Badge, Button, Card, Divider, Empty, ErrorBox, H1, H2, Loading, Muted, Notice, Points, Row, Screen, Txt } from "@/components/ui";
+import { Appear, Ball } from "@/components/cricket";
+import { C, F, GAP } from "@/components/theme";
+import { Avatar, Badge, Button, Card, Divider, Empty, ErrorBox, Hero, Label, Loading, Muted, Notice, Points, Row, Screen, Section, Txt } from "@/components/ui";
 import { api } from "@/lib/api";
 import { day, matchTitle, pts } from "@/lib/format";
 import { useAction } from "@/lib/mutate";
@@ -20,7 +21,7 @@ export default function MatchScreen() {
   const reopen = useAction(() => api.reopen(matchId), { invalidate });
   const rescore = useAction(() => api.rescore(matchId, true), { invalidate });
 
-  if (q.isPending) return <Loading />;
+  if (q.isPending) return <Loading label="Reading the scorecard…" />;
   if (q.error) {
     return (
       <Screen>
@@ -32,6 +33,8 @@ export default function MatchScreen() {
   const draft = m.status === "draft";
   const base = `/team/${teamId}/match/${matchId}`;
   const manualCount = events.reduce((a, e) => a + e.count, 0);
+  const teamTotal = players.reduce((a, p) => a + p.total, 0);
+  const potm = players.length ? players.reduce((b, p) => (p.total > b.total ? p : b)) : null;
 
   const confirmPublish = () =>
     Alert.alert("Publish match?", "Points go on the leaderboard and lock with the current rules.", [
@@ -54,42 +57,65 @@ export default function MatchScreen() {
       <Stack.Screen
         options={{
           title: matchTitle(m),
-          headerRight: isAdmin ? () => <Button small kind="ghost" title="Edit" onPress={() => router.push(`${base}/edit`)} /> : undefined,
+          headerRight: isAdmin ? () => <Button small kind="ghost" icon="edit" title="Edit" onPress={() => router.push(`${base}/edit`)} /> : undefined,
         }}
       />
       <Screen refreshing={q.isRefetching} onRefresh={q.refetch}>
-        <View style={{ gap: GAP.xs }}>
-          <Row>
-            <H1 style={{ flex: 1 }}>{matchTitle(m)}</H1>
-            {draft ? <Badge text="Draft" tone="warn" /> : <Badge text="Published" tone="good" />}
-          </Row>
-          <Muted>{[day(m.played_at), m.season].filter(Boolean).join(" · ")}</Muted>
-        </View>
+        <Appear>
+          <Hero>
+            <Row style={{ justifyContent: "space-between" }}>
+              <Text style={{ color: C.navySoft, fontWeight: "600" }}>{[day(m.played_at), m.season].filter(Boolean).join(" · ")}</Text>
+              {draft ? <Badge text="Draft" tone="warn" /> : <Badge text="Published" tone="good" />}
+            </Row>
+            <Row style={{ gap: GAP.sm }}>
+              <Ball size={26} />
+              <Text style={{ flex: 1, color: "#FFFFFF", fontFamily: F.display, fontSize: 34, lineHeight: 38 }} numberOfLines={2}>
+                {matchTitle(m)}
+              </Text>
+            </Row>
+            {players.length ? (
+              <Row style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
+                <View>
+                  <Label style={{ color: C.navySoft }}>Team points</Label>
+                  <Text style={{ color: "#FFFFFF", fontFamily: F.display, fontSize: 40, lineHeight: 44 }}>{pts(teamTotal)}</Text>
+                </View>
+                {potm ? (
+                  <View style={{ alignItems: "flex-end" }}>
+                    <Label style={{ color: C.gold }}>Player of the match</Label>
+                    <Text style={{ color: "#FFFFFF", fontWeight: "800", fontSize: 16 }}>
+                      {potm.display_name} <Text style={{ color: C.gold }}>{pts(potm.total, true)}</Text>
+                    </Text>
+                  </View>
+                ) : null}
+              </Row>
+            ) : null}
+          </Hero>
+        </Appear>
 
         {isAdmin && draft ? (
           <Card style={{ gap: GAP.sm }}>
             {m.source_url ? (
-              <Button title={m.fetched_at ? "Refresh scorecard" : "Fetch scorecard"} onPress={() => router.push(`${base}/refresh`)} />
+              <Button icon="refresh" title={m.fetched_at ? "Refresh scorecard" : "Fetch scorecard"} onPress={() => router.push(`${base}/refresh`)} />
             ) : (
-              <Button title="Add CricHeroes link" onPress={() => router.push(`${base}/edit`)} />
+              <Button icon="edit" title="Add CricHeroes link" onPress={() => router.push(`${base}/edit`)} />
             )}
             <Row>
-              <Button style={{ flex: 1 }} kind="secondary" title={`Field sheet${manualCount ? ` (${manualCount})` : ""}`} onPress={() => router.push(`${base}/field-sheet`)} />
-              <Button style={{ flex: 1 }} kind="secondary" title="Type scorecard" onPress={() => router.push(`${base}/manual`)} />
+              <Button style={{ flex: 1 }} kind="secondary" icon="sheet" title={`Field sheet${manualCount ? ` (${manualCount})` : ""}`} onPress={() => router.push(`${base}/field-sheet`)} />
+              <Button style={{ flex: 1 }} kind="secondary" icon="edit" title="Type scorecard" onPress={() => router.push(`${base}/manual`)} />
             </Row>
-            <Button kind="secondary" title="Publish" onPress={confirmPublish} loading={publish.isPending} disabled={!players.length} />
+            <Button kind="navy" icon="check" title="Publish" onPress={confirmPublish} loading={publish.isPending} disabled={!players.length} />
           </Card>
         ) : null}
 
         {isAdmin && !draft ? (
           <Row>
-            <Button style={{ flex: 1 }} kind="secondary" title="Reopen" onPress={confirmReopen} loading={reopen.isPending} />
-            <Button style={{ flex: 1 }} kind="secondary" title="Rescore" onPress={confirmRescore} loading={rescore.isPending} />
+            <Button style={{ flex: 1 }} kind="secondary" icon="edit" title="Reopen" onPress={confirmReopen} loading={reopen.isPending} />
+            <Button style={{ flex: 1 }} kind="secondary" icon="refresh" title="Rescore" onPress={confirmRescore} loading={rescore.isPending} />
           </Row>
         ) : null}
 
         {players.length ? (
-          <Button kind="secondary" title="WhatsApp summary" onPress={() => router.push(`${base}/summary`)} />
+          <Button icon="whatsapp" title="WhatsApp summary" onPress={() => router.push(`${base}/summary`)} />
         ) : null}
 
         {m.ingest_warnings.length ? (
@@ -110,8 +136,9 @@ export default function MatchScreen() {
           />
         ) : (
           <>
-            <H2>Points</H2>
-            {players.map((p) => (
+            <Section title="Points" color={C.gold} />
+            {players.map((p, i) => (
+              <Appear key={p.player_id} i={i}>
               <PlayerCard
                 key={p.player_id}
                 p={p}
@@ -119,6 +146,7 @@ export default function MatchScreen() {
                 onCorrect={isAdmin && draft ? () => router.push(`${base}/stats/${p.player_id}`) : undefined}
                 onOpen={() => router.push(`/team/${teamId}/player/${p.player_id}`)}
               />
+              </Appear>
             ))}
           </>
         )}
@@ -147,23 +175,24 @@ function PlayerCard({ p, me, onCorrect, onOpen }: { p: PlayerPoints; me: boolean
   const [open, setOpen] = useState(me);
   const edited = Object.keys(p.overrides).length > 0;
   return (
-    <Card style={[{ padding: 0, overflow: "hidden" }, me && { borderColor: C.primary, borderWidth: 1 }]}>
+    <Card style={[{ padding: 0, overflow: "hidden" }, me && { borderColor: C.gold, borderWidth: 2 }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen((v) => !v)}
-        style={{ padding: GAP.lg, gap: 2 }}>
-        <Row>
-          <Txt style={{ flex: 1, fontWeight: "700", fontSize: 16 }} numberOfLines={1}>
+        style={{ padding: GAP.md, paddingHorizontal: GAP.lg, flexDirection: "row", alignItems: "center", gap: GAP.md }}>
+        <Avatar name={p.display_name} size={42} ring={me ? C.gold : undefined} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Txt style={{ fontWeight: "700", fontSize: 16 }} numberOfLines={1}>
             {p.display_name}
             {me ? "  (you)" : ""}
           </Txt>
-          <Points value={p.total} signed={false} size={18} />
-        </Row>
-        <Muted>
-          {statLine(p.stats)}
-          {edited ? " · corrected" : ""}
-        </Muted>
+          <Muted>
+            {statLine(p.stats)}
+            {edited ? " · corrected" : ""}
+          </Muted>
+        </View>
+        <Points value={p.total} signed={false} size={20} />
       </Pressable>
       {open ? (
         <View style={{ paddingHorizontal: GAP.lg, paddingBottom: GAP.lg, gap: GAP.sm }}>
@@ -171,6 +200,7 @@ function PlayerCard({ p, me, onCorrect, onOpen }: { p: PlayerPoints; me: boolean
           {p.rows.length === 0 ? <Muted>No points this match.</Muted> : null}
           {p.rows.map((r, i) => (
             <Row key={`${r.rule_id}-${i}`} style={{ justifyContent: "space-between" }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: r.points < 0 ? C.minus : (C.cat[r.category] ?? C.faint) }} />
               <View style={{ flex: 1 }}>
                 <Txt>{r.label}</Txt>
                 <Muted style={{ fontSize: 12 }}>

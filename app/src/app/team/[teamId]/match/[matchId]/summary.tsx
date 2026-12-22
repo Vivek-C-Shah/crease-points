@@ -31,8 +31,8 @@ export default function SummaryScreen() {
     <Screen>
       {draft ? <Notice>This match is still a draft. Fill the field sheet before sharing, so drops and misfields are included.</Notice> : null}
       <Row>
-        <Button style={{ flex: 1 }} title={copied ? "Copied" : "Copy"} onPress={copy} />
-        <Button style={{ flex: 1 }} kind="secondary" title="Share" onPress={() => Share.share({ message: text })} />
+        <Button style={{ flex: 1 }} icon={copied ? "check" : "copy"} title={copied ? "Copied" : "Copy"} onPress={copy} />
+        <Button style={{ flex: 1 }} kind="secondary" icon="share" title="Share" onPress={() => Share.share({ message: text })} />
       </Row>
       <Card style={{ gap: GAP.sm }}>
         <Text selectable style={{ color: C.ink, fontSize: 15, lineHeight: 22 }}>

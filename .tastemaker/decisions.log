@@ -1,0 +1,5 @@
+2026-12-22 status: pending-review
+  Shown: cricket palette (pitch green, ball red, scoreboard navy, trophy gold, cream), Barlow Condensed display,
+  floating navy tab bar with springing green highlight, navy-to-green hero panels, colour-coded highlight tiles,
+  ball loader and stumps empty-state animations.
+  Why: owner asked for a more colourful, fluid UI with cricket animations and a better bottom bar.
