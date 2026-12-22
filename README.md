@@ -27,7 +27,7 @@ docs/               PRD, architecture, API, rules engine, CricHeroes notes
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-python -m pytest -q                       # 55 tests
+python -m pytest -q                       # 56 tests
 uvicorn app.main:app --reload             # SQLite by default; docs at http://localhost:8000/docs
 ```
 
