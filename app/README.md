@@ -88,3 +88,20 @@ npm test                    # unit tests + the injected Refresh script against t
 #   (in backend/) OTP_PROVIDER=dev uvicorn app.main:app --port 8010
 CONTRACT_API_URL=http://localhost:8010 npx jest contract
 ```
+
+## Android APK (free, EAS cloud build)
+
+`eas.json` has a `preview` profile that builds an installable APK pointed at the live API
+(`EXPO_PUBLIC_API_URL` is set there, so `.env.local` does not leak into builds).
+
+```bash
+npx eas-cli login                                    # once
+npx eas-cli build -p android --profile preview       # about 15 minutes on the free queue
+```
+
+Download the `.apk` from the build page, rename it `CreasePoints.apk` and attach it to a GitHub
+release (`gh release create vX.Y.Z CreasePoints.apk`). The install link in the docs and in the app's
+team code message always points at the latest release. The signing key lives on Expo's servers
+(`eas credentials`), so every build can update the previous one in place.
+
+Icons are drawn by `scripts/make_icons.py` (Pillow): `python scripts/make_icons.py assets/images`.

@@ -104,6 +104,7 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 
 ### 7.1 Auth and teams
 - Phone OTP login (Firebase Auth or MSG91).
+- Free deploy (Dec 2026): API on Cloudflare Workers + D1 with no SMS provider. The code is shown in the app, so sign-in also needs a team code (or an invite link); admins share the code on WhatsApp and can rotate it. The Android APK is shared through GitHub Releases. Turning on MSG91 later makes the OTP real again.
 - A user can belong to several teams.
 - Invites: single-use or multi-use tokens with expiry, optionally locked to a phone number or pre-mapped to a player. Shared via `https://wa.me/?text=<message + link>`.
 - Deep link opens the app, or the store page if not installed.

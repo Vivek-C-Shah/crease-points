@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "creasepoints",
-      "database_id": "REPLACE_WITH_ID_FROM_wrangler_d1_create",
+      "database_id": "53b2a412-d468-432d-a1b9-6d670613592b",
       "migrations_dir": "migrations"
     }
   ],
@@ -19,6 +19,6 @@
     "OTP_DEV_ECHO": "true",
     "LOGIN_MODE": "team_code",
     "PUBLIC_URL": "https://creasepoints-api.fintrack-money.workers.dev",
-    "APK_URL": ""
+    "APK_URL": "https://github.com/Vivek-C-Shah/crease-points/releases/latest/download/CreasePoints.apk"
   }
 }

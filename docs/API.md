@@ -1,15 +1,30 @@
 # API reference
 
-Base URL: `http://localhost:8000`. Interactive docs at `/docs` (Swagger) when the server runs.
-All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `Authorization: Bearer <token>`.
+Base URL: `http://localhost:8000` for the Python backend (Swagger at `/docs`), or the Cloudflare Worker
+in `worker/` (live: `https://creasepoints-api.fintrack-money.workers.dev`). Both serve the same routes,
+JSON and error messages; the backend tests run against either (see worker/README.md).
+All endpoints except `/auth/*` (other than `/auth/me`), `GET /invites/{token}` and `/health` need `Authorization: Bearer <token>`.
 
 ## Auth
 
 | Method | Path | Body | Notes |
 |---|---|---|---|
-| POST | `/auth/otp/start` | `{phone}` | 10-digit numbers become +91. Max 5 codes per hour per phone. Dev mode returns `dev_code`. |
+| POST | `/auth/otp/start` | `{phone, team_code?, invite_token?}` | 10-digit numbers become +91. Max 5 codes per hour per phone. Dev mode returns `dev_code`. With `LOGIN_MODE=team_code` (worker only) a code is required, see below. |
 | POST | `/auth/otp/verify` | `{phone, code, name?}` | Returns `{access_token, user}`. Creates the user on first login. |
 | GET / PATCH | `/auth/me` | `{name}` | |
+| GET | `/auth/config` | | Worker only. `{login_mode, sms, apk_url}` so the app knows to ask for a team code. |
+
+### Team code sign-in (worker, `LOGIN_MODE=team_code`)
+
+The free deploy has no SMS provider, so the code is shown in the app and proves nothing about the phone.
+Every `otp/start` then needs one of:
+
+- `team_code`: the team's 6-character code. A new player joins that team as a member on verify. An existing user must give the code of a team they are already in (or they join it).
+- `invite_token`: a live invite link; phone-locked invites only for that number. The app accepts the invite after sign-in.
+- `team_code` equal to the `BOOTSTRAP_CODE` secret: lets the first admin in before any team exists.
+
+Otherwise 403 `"Enter the team code your admin shared, or open their invite link"`.
+`MyTeamOut.join_code` is set for admins (null for members). `POST /teams/{id}/join-code` (admin) makes a new code; the old one stops working.
 
 ## Teams and players
 
@@ -34,6 +49,8 @@ All endpoints except `/auth/otp/*`, `GET /invites/{token}` and `/health` need `A
 | GET | `/invites/{token}` | public | Preview: team name, validity |
 | POST | `/invites/{token}/accept` | user | Phone-locked invites only work for that number |
 | DELETE | `/teams/{id}/invites/{token}` | admin | Revoke |
+
+On the worker the invite `link` is `{PUBLIC_URL}/invite/{token}`: a small page that opens `creasepoints://invite/{token}` in the app, with a download button (`APK_URL`) for people who don't have it yet. `GET /download` redirects to the APK.
 
 `whatsapp_url` is `https://wa.me/?text=...` (or `wa.me/<number>` when phone-locked). Open it with `Linking.openURL`.
 
