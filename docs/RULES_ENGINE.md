@@ -37,7 +37,7 @@ means `max(2, overs_bowled_ceil × 1)`. Used by the wides + no-balls rule.
 
 ## Examples
 
-Add a bonus per six:
+Add a bonus per six (the defaults instead give +5 once for 3+ sixes, `bat_sixes_bonus`, and +5 for 5+ fours, `bat_fours_bonus`):
 ```json
 { "id": "six_bonus", "label": "Six bonus", "kind": "per_unit", "metric": "sixes", "points": 2 }
 ```

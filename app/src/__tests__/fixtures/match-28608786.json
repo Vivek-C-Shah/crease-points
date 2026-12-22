@@ -1,21 +1,21 @@
 {
  "match": {
-  "id": "39536faf-3fa0-4f43-bcc3-af2749e31d7c",
+  "id": "b2345932-00fb-4aac-b8c5-45ec1b8b7458",
   "opponent": "MCC XI",
   "played_at": "2026-12-13",
   "season": null,
   "status": "draft",
   "source_url": "https://cricheroes.com/scorecard/28608786/individual/mcc-xi-vs-bajrang-xi/scorecard",
   "cricheroes_match_id": "28608786",
-  "fetched_at": "2026-12-22T08:34:51.018398",
+  "fetched_at": "2026-12-22T09:44:12.579184",
   "published_at": null,
   "ingest_warnings": []
  },
  "players": [
   {
-   "player_id": "2a963b95-a894-4879-bab9-d99a9f6ae9db",
+   "player_id": "04a840b9-2dbe-4bd5-a34f-a5fd44f3c98d",
    "display_name": "Hiren Patel",
-   "total": 30.0,
+   "total": 35.0,
    "rows": [
     {
      "rule_id": "bat_slab_allrounder",
@@ -28,6 +28,14 @@
     {
      "rule_id": "bat_strike_rate",
      "label": "Strike rate 150+ (min 12 balls)",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bat_sixes_bonus",
+     "label": "3+ sixes in an innings",
      "units": 1.0,
      "points": 5.0,
      "source": "auto",
@@ -70,7 +78,64 @@
    "overrides": {}
   },
   {
-   "player_id": "766b377c-044d-4e92-af27-b6feef296cba",
+   "player_id": "cd9e64ed-28f8-4b1d-bc1a-a2380d697aba",
+   "display_name": "Darshan 04",
+   "total": 15.0,
+   "rows": [
+    {
+     "rule_id": "manual_misfield_boundary",
+     "label": "Misfield for 4 / 6",
+     "units": 1.0,
+     "points": -5.0,
+     "source": "manual",
+     "category": "fielding"
+    },
+    {
+     "rule_id": "bat_slab_batter",
+     "label": "Batting slab (batter)",
+     "units": 1.0,
+     "points": 10.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bat_strike_rate",
+     "label": "Strike rate 150+ (min 12 balls)",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    },
+    {
+     "rule_id": "bat_fours_bonus",
+     "label": "5+ fours in an innings",
+     "units": 1.0,
+     "points": 5.0,
+     "source": "auto",
+     "category": "batting"
+    }
+   ],
+   "stats": {
+    "runs": 36,
+    "balls_faced": 20,
+    "fours": 5,
+    "sixes": 1,
+    "balls_bowled": 0,
+    "runs_conceded": 0,
+    "wickets": 0,
+    "maidens": 0,
+    "wides": 0,
+    "no_balls": 0,
+    "catches": 0,
+    "stumpings": 0,
+    "run_outs": 0,
+    "joint_run_outs": 0,
+    "batted": true
+   },
+   "overrides": {}
+  },
+  {
+   "player_id": "fc2fb29c-f2e9-4d22-9530-5ef31eaf4665",
    "display_name": "Vivek Shah",
    "total": 15.0,
    "rows": [
@@ -143,7 +208,7 @@
    "overrides": {}
   },
   {
-   "player_id": "42e258ee-3dee-46f7-bdd2-3fb50b64bb38",
+   "player_id": "2ef8bda2-b838-448b-b17b-092de8c2db14",
    "display_name": "Bharat Sutaria",
    "total": 10.0,
    "rows": [
@@ -192,7 +257,7 @@
    "overrides": {}
   },
   {
-   "player_id": "ec01f6bf-fb22-4328-9d03-9d708374752f",
+   "player_id": "2e24419f-ecab-453b-9f14-a27a152ec794",
    "display_name": "Chandresh Pawar",
    "total": 10.0,
    "rows": [
@@ -225,56 +290,7 @@
    "overrides": {}
   },
   {
-   "player_id": "cd0f040d-f05d-414d-b3ce-80e7d56b586a",
-   "display_name": "Darshan 04",
-   "total": 10.0,
-   "rows": [
-    {
-     "rule_id": "manual_misfield_boundary",
-     "label": "Misfield for 4 / 6",
-     "units": 1.0,
-     "points": -5.0,
-     "source": "manual",
-     "category": "fielding"
-    },
-    {
-     "rule_id": "bat_slab_batter",
-     "label": "Batting slab (batter)",
-     "units": 1.0,
-     "points": 10.0,
-     "source": "auto",
-     "category": "batting"
-    },
-    {
-     "rule_id": "bat_strike_rate",
-     "label": "Strike rate 150+ (min 12 balls)",
-     "units": 1.0,
-     "points": 5.0,
-     "source": "auto",
-     "category": "batting"
-    }
-   ],
-   "stats": {
-    "runs": 36,
-    "balls_faced": 20,
-    "fours": 5,
-    "sixes": 1,
-    "balls_bowled": 0,
-    "runs_conceded": 0,
-    "wickets": 0,
-    "maidens": 0,
-    "wides": 0,
-    "no_balls": 0,
-    "catches": 0,
-    "stumpings": 0,
-    "run_outs": 0,
-    "joint_run_outs": 0,
-    "batted": true
-   },
-   "overrides": {}
-  },
-  {
-   "player_id": "51b1a4c4-9fc9-4a76-8b32-c71b3cf94a82",
+   "player_id": "4d3b1672-d076-41a2-9ea8-5b39971b7ba9",
    "display_name": "Jainam Dalal",
    "total": 10.0,
    "rows": [
@@ -323,7 +339,7 @@
    "overrides": {}
   },
   {
-   "player_id": "1ffabea0-a1d7-4268-ba13-68e23f6c5e37",
+   "player_id": "85d2326d-b93d-4d3c-b0a8-f918de5a65b8",
    "display_name": "Karan Thakor .77",
    "total": 10.0,
    "rows": [
@@ -364,7 +380,7 @@
    "overrides": {}
   },
   {
-   "player_id": "0f5af6f3-3fb6-4324-88f1-7dbfc603478e",
+   "player_id": "8391eb21-5be2-41b4-846f-4ae6fcc23a5b",
    "display_name": "Arjun Thakor",
    "total": 5.0,
    "rows": [
@@ -397,7 +413,7 @@
    "overrides": {}
   },
   {
-   "player_id": "aac8d4dd-7fd2-4529-b1be-2a28c4c2ab1d",
+   "player_id": "7c0c6c95-d413-47b5-9fad-e57774cefc72",
    "display_name": "Chirag Kapadiya",
    "total": 0.0,
    "rows": [
@@ -438,7 +454,7 @@
    "overrides": {}
   },
   {
-   "player_id": "83a3d03e-8191-4df8-ae90-dc6d7e3cd893",
+   "player_id": "c106de2a-e17f-43c2-8620-fe5573793123",
    "display_name": "Kunal",
    "total": 0.0,
    "rows": [],
@@ -462,7 +478,7 @@
    "overrides": {}
   },
   {
-   "player_id": "dbced615-0708-4426-acc9-d828eac85155",
+   "player_id": "5b56d71b-6cb8-4592-9562-129180f8015d",
    "display_name": "Nirav Shah",
    "total": 0.0,
    "rows": [],
@@ -486,7 +502,7 @@
    "overrides": {}
   },
   {
-   "player_id": "c44b8e9b-3767-469c-86f9-808fd6113ae9",
+   "player_id": "2e1b6959-4d51-4d2e-8960-65e72b7ff2e8",
    "display_name": "Nitesh Gupta",
    "total": 0.0,
    "rows": [],
@@ -510,7 +526,7 @@
    "overrides": {}
   },
   {
-   "player_id": "27e0f0be-68f9-4982-b2ff-960f01c51fdb",
+   "player_id": "e9283675-2190-4d6c-ac11-478f5ef3667c",
    "display_name": "Sagar Rathod",
    "total": 0.0,
    "rows": [],
@@ -534,7 +550,7 @@
    "overrides": {}
   },
   {
-   "player_id": "60459e19-e760-4ef2-a9ad-1d2a76e2c6bc",
+   "player_id": "e287c55d-2835-4628-b181-25641bc5d3db",
    "display_name": "Smit Chavda",
    "total": 0.0,
    "rows": [],
@@ -558,7 +574,7 @@
    "overrides": {}
   },
   {
-   "player_id": "69e7be0b-b250-49ab-9355-219ffa0be368",
+   "player_id": "ec2ef5b2-4611-40c3-a813-4e7d370e3faf",
    "display_name": "Sonang Desai",
    "total": 0.0,
    "rows": [],
@@ -582,7 +598,7 @@
    "overrides": {}
   },
   {
-   "player_id": "ed97b9e4-8898-4444-9e72-153395b041d9",
+   "player_id": "8e42839e-53e7-4d9e-b525-e5d898234e4a",
    "display_name": "Soham Mistry",
    "total": -5.0,
    "rows": [
@@ -615,7 +631,7 @@
    "overrides": {}
   },
   {
-   "player_id": "fb5f0de6-7c8d-4914-85ff-b1f6b474b619",
+   "player_id": "28248c40-0519-4f02-8c57-bc758686e9d0",
    "display_name": "Deval Bhatt",
    "total": -10.0,
    "rows": [
@@ -650,36 +666,36 @@
  ],
  "events": [
   {
-   "id": "b7157a6f-7265-4fe9-9bfe-bf57d0eedb87",
-   "player_id": "aac8d4dd-7fd2-4529-b1be-2a28c4c2ab1d",
+   "id": "38e4816d-31c0-47fc-b471-c253f1272437",
+   "player_id": "7c0c6c95-d413-47b5-9fad-e57774cefc72",
    "rule_id": "manual_dropped_catch",
    "count": 2,
    "note": null,
-   "created_at": "2026-12-22T08:34:51.054901"
+   "created_at": "2026-12-22T09:44:12.607913"
   },
   {
-   "id": "c1b380a9-4261-4446-9080-a7e967ae23d9",
-   "player_id": "fb5f0de6-7c8d-4914-85ff-b1f6b474b619",
+   "id": "23cffe4a-0b17-4fb7-8cbe-403cec137e62",
+   "player_id": "28248c40-0519-4f02-8c57-bc758686e9d0",
    "rule_id": "manual_dropped_catch",
    "count": 1,
    "note": null,
-   "created_at": "2026-12-22T08:34:51.054909"
+   "created_at": "2026-12-22T09:44:12.607919"
   },
   {
-   "id": "046410c4-1d7d-4115-9db4-c8294b7ad62e",
-   "player_id": "766b377c-044d-4e92-af27-b6feef296cba",
+   "id": "b69f4029-2e36-4e8b-9d03-c3a9be42bd2b",
+   "player_id": "fc2fb29c-f2e9-4d22-9530-5ef31eaf4665",
    "rule_id": "manual_dropped_catch",
    "count": 1,
    "note": null,
-   "created_at": "2026-12-22T08:34:51.054913"
+   "created_at": "2026-12-22T09:44:12.607921"
   },
   {
-   "id": "f1ad3f67-b18c-47df-9fc4-fc799ebd95a5",
-   "player_id": "cd0f040d-f05d-414d-b3ce-80e7d56b586a",
+   "id": "62baf136-69ea-40bd-8d31-a0099e3a25cb",
+   "player_id": "cd9e64ed-28f8-4b1d-bc1a-a2380d697aba",
    "rule_id": "manual_misfield_boundary",
    "count": 1,
    "note": null,
-   "created_at": "2026-12-22T08:34:51.054918"
+   "created_at": "2026-12-22T09:44:12.607923"
   }
  ],
  "manual_rules": [

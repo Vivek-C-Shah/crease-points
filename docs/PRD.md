@@ -68,6 +68,8 @@ Only the highest slab reached counts. If the player also bowled in that match, t
 | 100 | 30 | 100 | 30 |
 
 - Strike rate 150 or more, with at least 12 balls faced: **+5**
+- 5 or more fours in an innings: **+5** (added 22 Dec 2026, owner approved)
+- 3 or more sixes in an innings: **+5** (added 22 Dec 2026, owner approved)
 
 ### Bowling
 

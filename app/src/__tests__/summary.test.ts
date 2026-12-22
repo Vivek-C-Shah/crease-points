@@ -23,8 +23,8 @@ describe("match summary", () => {
     expect(text).toContain("*Soham Mistry* 0/44 (4) eco *-5*\n_Full premium service 💸_");
     expect(text).toContain("*Chirag Kapadiya* 4 catches *+20*\n_Safe hands 🧤_");
     expect(text).toContain("*Chirag Kapadiya* 2 drops *-20*\n_Butter fingers 🧈_");
-    expect(text).toContain("*Hiren Patel* 38 (18) runs *+10* · SR *+5*\n_Storm mode ⚡_");
-    expect(text).toContain("*Player of the match* ⭐ Hiren Patel *+30*");
+    expect(text).toContain("*Hiren Patel* 38 (18) runs *+10* · SR *+5* · 3 sixes *+5*\n_Storm mode ⚡_");
+    expect(text).toContain("*Player of the match* ⭐ Hiren Patel *+35*");
   });
 
   it("adds team notes for extras and drops", () => {

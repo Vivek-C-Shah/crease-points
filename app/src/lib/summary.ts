@@ -24,7 +24,7 @@ function overs(balls: number): string {
 }
 
 /** Short words for one ledger line, e.g. "3 wkts", "eco", "SR". */
-function itemLabel(r: LedgerRow): string {
+function itemLabel(r: LedgerRow, s?: Stats): string {
   const u = Math.round(r.units);
   switch (r.rule_id) {
     case "bat_slab_batter":
@@ -32,6 +32,10 @@ function itemLabel(r: LedgerRow): string {
       return "runs";
     case "bat_strike_rate":
       return "SR";
+    case "bat_fours_bonus":
+      return s ? plural(n(s, "fours"), "four") : "fours";
+    case "bat_sixes_bonus":
+      return s ? plural(n(s, "sixes"), "six", "sixes") : "sixes";
     case "bowl_wicket":
       return plural(u, "wkt");
     case "bowl_wicket_bonus":
@@ -60,7 +64,8 @@ function itemLabel(r: LedgerRow): string {
   }
 }
 
-const items = (rows: LedgerRow[]) => rows.filter((r) => r.points !== 0).map((r) => `${itemLabel(r)} ${signed(r.points)}`).join(" · ");
+const items = (rows: LedgerRow[], s?: Stats) =>
+  rows.filter((r) => r.points !== 0).map((r) => `${itemLabel(r, s)} ${signed(r.points)}`).join(" · ");
 const sum = (rows: LedgerRow[]) => rows.reduce((t, r) => t + r.points, 0);
 const units = (rows: LedgerRow[], id: string) => rows.filter((r) => r.rule_id === id).reduce((t, r) => t + r.units, 0);
 
@@ -109,10 +114,10 @@ export function fieldingBlame(rows: LedgerRow[]): string | null {
 
 type Line = { name: string; points: number; text: string };
 
-function line(name: string, rows: LedgerRow[], detail: string, remark: string | null): Line {
+function line(name: string, rows: LedgerRow[], detail: string, remark: string | null, s?: Stats): Line {
   const points = sum(rows);
   const head = [`*${name}*`, detail].filter(Boolean).join(" ");
-  const tail = items(rows);
+  const tail = items(rows, s);
   return { name, points, text: `${head}${tail ? ` ${tail}` : ""}${remark ? `\n_${remark}_` : ""}` };
 }
 
@@ -160,7 +165,7 @@ export function buildMatchSummary(detail: MatchDetail): string {
     .filter((p) => st(p).batted || n(st(p), "balls_faced") > 0)
     .map((p) => {
       const s = st(p);
-      return line(p.display_name, of(p, "batting"), `${n(s, "runs")} (${n(s, "balls_faced")})`, battingRemark(s));
+      return line(p.display_name, of(p, "batting"), `${n(s, "runs")} (${n(s, "balls_faced")})`, battingRemark(s), s);
     })
     .filter((l) => l.points !== 0 || /Duck|Half|Century|Storm/.test(l.text))
     .sort(byPoints);

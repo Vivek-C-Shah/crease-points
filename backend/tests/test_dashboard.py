@@ -66,9 +66,9 @@ def test_dashboard_month_and_range(client):
     assert d["summary"]["matches"] == 1              # draft excluded
     assert d["months"] == ["2027-01", "2026-12"]
     assert [r["display_name"] for r in d["top3"]] == ["Vivek Shah", "Kunal Patel", "Rohit Sharma"]
-    assert d["top3"][0]["points"] == 31
+    assert d["top3"][0]["points"] == 36
     v = d["leaderboard"][0]["by_category"]
-    assert v["batting"] == 15 and v["bowling"] == 10 and v["fielding"] == 6
+    assert v["batting"] == 20 and v["bowling"] == 10 and v["fielding"] == 6
     assert d["highlights"]["dropped"]["players"][0]["display_name"] == "Rohit Sharma"
     assert d["highlights"]["runs"]["value"] == 52
     assert d["summary"]["penalty_points"] == -15     # Kunal extras -5, Rohit dropped -10

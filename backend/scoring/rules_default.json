@@ -91,6 +91,24 @@
       ]
     },
     {
+      "id": "bat_fours_bonus",
+      "label": "5+ fours in an innings",
+      "kind": "threshold",
+      "metric": "fours",
+      "op": ">=",
+      "value": 5,
+      "points": 5
+    },
+    {
+      "id": "bat_sixes_bonus",
+      "label": "3+ sixes in an innings",
+      "kind": "threshold",
+      "metric": "sixes",
+      "op": ">=",
+      "value": 3,
+      "points": 5
+    },
+    {
       "id": "bowl_wicket",
       "label": "Wicket",
       "kind": "per_unit",

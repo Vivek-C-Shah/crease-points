@@ -45,8 +45,8 @@ def test_full_match_flow(client):
     detail = client.get(f"/matches/{m['id']}", headers=member).json()
     pts = {p["display_name"]: p for p in detail["players"]}
     # Vivek Shah (also bowled -> all-rounder slab): 52 runs = 10, SR 173 = 5, 1 wkt = 5,
-    # econ 6.75 = 5, joint run out = 6. 3 wides in 4 overs is under the 4+ limit.
-    assert pts["Vivek Shah"]["total"] == 31
+    # econ 6.75 = 5, joint run out = 6, 6 fours = 5. 3 wides in 4 overs is under the 4+ limit.
+    assert pts["Vivek Shah"]["total"] == 36
     # Kunal: 2 wkts = 10, econ 8.0 = 0, 3 extras in 2.3 (-> 3) overs = -5, catch 5, joint RO 6
     assert pts["Kunal Patel"]["total"] == 16
     assert {r["id"] for r in detail["manual_rules"]} >= {"manual_dropped_catch", "manual_brilliant_catch"}
@@ -87,7 +87,7 @@ def test_full_match_flow(client):
     assert client.post(f"/matches/{m['id']}/events", json={"player_id": rohit, "rule_id": "manual_dropped_catch"},
                        headers=admin).status_code == 409
     board = client.get(f"/teams/{tid}/leaderboard?season=2026-27", headers=member).json()
-    assert board[0]["display_name"] == "Vivek Shah" and board[0]["points"] == 31
+    assert board[0]["display_name"] == "Vivek Shah" and board[0]["points"] == 36
 
     # Rule change: published match keeps old rules until rescored with active rules
     rules = client.get(f"/teams/{tid}/rules", headers=admin).json()["rules"]
@@ -96,9 +96,9 @@ def test_full_match_flow(client):
             r["points"] = 10
     rs = client.put(f"/teams/{tid}/rules", json={"rules": rules}, headers=admin).json()
     assert rs["version"] == 2
-    assert client.get(f"/teams/{tid}/leaderboard", headers=admin).json()[0]["points"] == 31
-    client.post(f"/matches/{m['id']}/rescore?use_active_rules=true", headers=admin)
     assert client.get(f"/teams/{tid}/leaderboard", headers=admin).json()[0]["points"] == 36
+    client.post(f"/matches/{m['id']}/rescore?use_active_rules=true", headers=admin)
+    assert client.get(f"/teams/{tid}/leaderboard", headers=admin).json()[0]["points"] == 41
 
     # Members can't edit rules; bad rules rejected
     assert client.put(f"/teams/{tid}/rules", json={"rules": rules}, headers=member).status_code == 403

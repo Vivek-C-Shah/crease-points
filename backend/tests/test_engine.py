@@ -125,3 +125,15 @@ def test_maiden_over_bonus():
     assert rows["bowl_maiden"] == 10
     _, rows = pts({"balls_bowled": 24, "runs_conceded": 30})
     assert "bowl_maiden" not in rows
+
+
+@pytest.mark.parametrize("fours,sixes,expected", [
+    (4, 2, {}),
+    (5, 2, {"bat_fours_bonus": 5}),
+    (4, 3, {"bat_sixes_bonus": 5}),
+    (6, 4, {"bat_fours_bonus": 5, "bat_sixes_bonus": 5}),
+])
+def test_boundary_bonuses(fours, sixes, expected):
+    _, rows = pts({"runs": 10, "balls_faced": 10, "fours": fours, "sixes": sixes})
+    got = {k: v for k, v in rows.items() if k in ("bat_fours_bonus", "bat_sixes_bonus")}
+    assert got == expected
