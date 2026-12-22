@@ -20,6 +20,15 @@ If extraction fails, the admin can enter the same payload by hand (manual entry 
 
 The Share button in the CricHeroes app gives short links such as `https://chshare.link/scorecard/qsz2FA`. That page is not behind Cloudflare. It carries the full address (`https://cricheroes.in/scorecard/<id>/...`) in its `__NEXT_DATA__` (`link_data.url`) and in `og:url`, then moves the browser on with a script. When a match is saved, the app fetches the short page on the phone and stores the full address (`app/src/lib/links.ts`). If that lookup fails it keeps the short link, and Refresh still works because the WebView follows the redirect. Match pages are `/scorecard/<id>/<series>/<match>/<tab>`. Only the `scorecard` tab has the full tables; the `summary` tab has a top performers card with the same R/B/4s headers that the extractor would misread. So the app stores links pointing at the `scorecard` tab, and on any other tab the extractor reads nothing and returns a `redirect` to it, which the injected script follows (at most twice). Refresh also refuses non-web navigations (`intent:`, `market:`), so a banner can't pull the user out to the CricHeroes app.
 
+## What a real scorecard page looks like (calibrated December 2026)
+
+From a page captured on a phone (`mobile/fixtures/28608786-*`):
+
+- The batting **R** and **R(B)** cells and the bowling **R** cell are drawn as `<canvas>` images, so the runs are not in the page text.
+- The full scorecard is embedded as Next.js data in `self.__next_f.push([1, "..."])` scripts. Each innings is an object `{team_id, inning: {...}, batting: [...], bowling: [...], to_be_bat: [...], teamName}`, with exact `runs`, `balls`, `4s`, `6s`, `how_to_out` and `player_id` for batters, and `overs`, `balls`, `runs`, `wickets`, `wide`, `noball` for bowlers. The extractor reads this first.
+- If that data is missing it reads the tables, working out runs as strike rate x balls / 100 and runs conceded as economy x balls / 6. Both are shown to 2 decimals, so rounding gives the exact number. The fixture test checks that both routes agree.
+- Names carry captain and keeper tags (`Gaurav Pandey (c & wk)`), and some fielders arrive with a broken marker character (`c \uFFFDChirag Kapadiya`). The extractor strips both.
+
 ## Payload
 
 ```json

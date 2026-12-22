@@ -16,8 +16,9 @@ const { JSDOM } = require("jsdom");
 const DIR = path.join(__dirname, "fixtures");
 const SOURCE = fs.readFileSync(path.join(__dirname, "scorecard-extractor.js"), "utf8");
 
-function extract(html, url) {
+function extract(html, url, source) {
   const dom = new JSDOM(html, { url, runScripts: "outside-only" });
+  if (source) dom.window.__creaseSource = source;
   // jsdom has no layout, so innerText is missing; textContent keeps the newlines we split on.
   Object.defineProperty(dom.window.HTMLElement.prototype, "innerText", {
     get() { return this.textContent; },
@@ -37,6 +38,14 @@ for (const stem of stems) {
     const url = meta.url || "https://cricheroes.com/scorecard/0/fixture/match/scorecard";
     const out = extract(fs.readFileSync(path.join(DIR, `${stem}.html`), "utf8"), url);
     assert.equal(out.ok, true, `extractor failed: ${out.error}`);
+
+    // Pages with embedded data must give the same scorecard from the rendered tables too
+    // (runs drawn as images are worked out from strike rate and economy).
+    if (out.from === "data") {
+      const tables = extract(fs.readFileSync(path.join(DIR, `${stem}.html`), "utf8"), url, "tables");
+      const stats = (p) => p.innings.map((i) => ({ batting: i.batting, bowling: i.bowling }));
+      assert.deepEqual(stats(tables.payload), stats(out.payload), "tables disagree with embedded data");
+    }
 
     const expected = readJson(path.join(DIR, `${stem}.expected.json`));
     if (expected) {
